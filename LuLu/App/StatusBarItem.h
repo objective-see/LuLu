@@ -21,6 +21,14 @@
 //status item
 @property(nonatomic, strong, readwrite)NSStatusItem* statusItem;
 
+//status menu
+@property(nonatomic, strong)NSMenu* statusMenu;
+
+//main menu mirrors (app menu, profiles menu, and profiles switch item)
+@property(nonatomic, weak)NSMenu* mainAppMenu;
+@property(nonatomic, weak)NSMenu* mainProfilesMenu;
+@property(nonatomic, weak)NSMenuItem* mainProfileSwitchMenuItem;
+
 //rules (sub)menu handler
 @property(nonatomic, retain)RulesMenuController* rulesMenuController;
 
@@ -35,6 +43,9 @@
 @property BOOL isDisabled;
 
 /* METHODS */
+
+//create status item
+-(void)createStatusItem;
 
 //remove status item
 -(void)removeStatusItem;

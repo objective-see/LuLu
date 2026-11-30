@@ -46,6 +46,10 @@ enum menuItems
 
 @synthesize isDisabled;
 @synthesize statusItem;
+@synthesize statusMenu;
+@synthesize mainAppMenu;
+@synthesize mainProfilesMenu;
+@synthesize mainProfileSwitchMenuItem;
 @synthesize rulesMenuController;
 
 //init method
@@ -59,40 +63,64 @@ enum menuItems
     self = [super init];
     if(self != nil)
     {
+        //save menu
+        self.statusMenu = menu;
+
         //init rules (sub)menu handler
         rulesMenuController = [[RulesMenuController alloc] init];
         
-        //create item
-        [self createStatusItem:menu];
+        //set handler for each menu item
+        [self setMenuHandler:self.statusMenu];
+
+        //disable first two menu items
+        // as they are purely informative
+        [self.statusMenu itemWithTag:status].enabled = NO;
+        [self.statusMenu itemWithTag:status].action = nil;
+        [self.statusMenu itemWithTag:profile].enabled = NO;
+        [self.statusMenu itemWithTag:profile].action = nil;
         
         //set state based on (existing) preferences
         self.isDisabled = [preferences[PREF_IS_DISABLED] boolValue];
         
-        //only once
-        // show popover
-        dispatch_once(&onceToken, ^{
+        //mirror status menu actions into the top-left application main menu
+        // ensures actions (e.g. Rules -> Import/Export/Cleanup) remain accessible when status bar icon is hidden
+        [self populateMainMenu];
+
+        //show status bar icon unless running in 'no icon' mode
+        if(YES != [preferences[PREF_NO_ICON_MODE] boolValue])
+        {
+            //create item
+            [self createStatusItem];
             
-            //parent
-            NSDictionary* parent = nil;
-            
-            //get real parent
-            parent = getRealParent(getpid());
-            
-            //dbg msg
-            os_log_debug(logHandle, "(real) parent: %{public}@", parent);
-            
-            //only show popover if we're not autolaunched
-            if(YES != [parent[@"CFBundleIdentifier"] isEqualToString:@"com.apple.loginwindow"])
-            {
+            //only once
+            // show popover
+            dispatch_once(&onceToken, ^{
+
+                //parent
+                NSDictionary* parent = nil;
+
+                //get real parent
+                parent = getRealParent(getpid());
+
                 //dbg msg
-                os_log_debug(logHandle, "...user launched, so will show status bar popover");
+                os_log_debug(logHandle, "(real) parent: %{public}@", parent);
                 
-                //show
-                [self showPopover];
-            }
-            
-        });
-    
+                //only show popover if we're not autolaunched
+                if(YES != [parent[@"CFBundleIdentifier"] isEqualToString:@"com.apple.loginwindow"])
+                {
+                    //dbg msg
+                    os_log_debug(logHandle, "...user launched, so will show status bar popover");
+
+                    //show
+                    [self showPopover];
+                }
+
+            });
+        }
+
+        //init profiles items/sub-menu
+        [self setProfile];
+
         //set initial menu state
         [self setState];
     }
@@ -101,27 +129,141 @@ enum menuItems
 }
 
 //create status item
--(void)createStatusItem:(NSMenu*)menu
+-(void)createStatusItem
 {
+    //already created?
+    if(nil != self.statusItem)
+    {
+        return;
+    }
+
     //init status item
     statusItem = [[NSStatusBar systemStatusBar] statusItemWithLength:NSSquareStatusItemLength];
     
     //set menu / delegate
-    self.statusItem.menu = menu;
+    self.statusItem.menu = self.statusMenu;
     self.statusItem.menu.delegate = self;
     
-    //set handler for each menu item
-    [self setMenuHandler:menu];
+    //sync icon with current state
+    [self setState];
+
+    return;
+}
+
+//mirror status menu items into the top-left main menu bar
+// reuses localized titles/submenus already loaded from MainMenu.xib
+-(void)populateMainMenu
+{
+    //main menu
+    NSMenu* mainMenu = NSApp.mainMenu;
+
+    //app (LuLu) submenu
+    NSMenu* appMenu = mainMenu.itemArray.firstObject.submenu;
+
+    //insertion index (right before 'Quit LuLu')
+    NSInteger insertIndex = 0;
+
+    //items to insert into app menu
+    NSArray* appItems = nil;
+
+    //rules / profiles items
+    NSMenuItem* rulesItem = nil;
+    NSMenuItem* profilesItem = nil;
+
+    //sanity check & idempotency
+    if( (nil == mainMenu) ||
+        (nil == appMenu) ||
+        (nil == self.statusMenu) ||
+        (nil != self.mainAppMenu) )
+    {
+        goto bail;
+    }
+
+    //save app menu ref
+    self.mainAppMenu = appMenu;
     
-    //disable first two menu items
-    // as they are purely informative
-    [menu.itemArray[0] setEnabled:NO];
-    [menu.itemArray[0] setAction:nil];
-    [menu.itemArray[1] setEnabled:NO];
-    [menu.itemArray[1] setAction:nil];
+    //insert right before 'Quit LuLu' (last item)
+    insertIndex = MAX((NSInteger)0, (NSInteger)appMenu.numberOfItems - 1);
+
+    //copy app-level items from status menu (0 = separator)
+    appItems = @[@(status), @(toggle), @(0), @(prefs), @(monitor), @(0), @(uninstall), @(support), @(0)];
+
+    //insert into LuLu app menu
+    for(NSNumber* tag in appItems)
+    {
+        NSMenuItem* item = (0 == tag.integerValue) ? [NSMenuItem separatorItem] : [[self.statusMenu itemWithTag:tag.integerValue] copy];
+        if(nil != item)
+        {
+            [appMenu insertItem:item atIndex:insertIndex++];
+        }
+    }
+
+    //find Rules submenu item in status menu (by child tag, localization-independent)
+    for(NSMenuItem* item in self.statusMenu.itemArray)
+    {
+        if(nil != [item.submenu itemWithTag:rulesShow])
+        {
+            rulesItem = item;
+            break;
+        }
+    }
+
+    //add top-level Rules menu
+    if(nil != rulesItem)
+    {
+        NSMenuItem* mainRulesItem = [rulesItem copy];
+        [mainMenu addItem:mainRulesItem];
+    }
+
+    //find Profiles submenu item in status menu
+    profilesItem = [((AppDelegate*)[[NSApplication sharedApplication] delegate]) profilesMenuItem];
+    if(nil == profilesItem)
+    {
+        for(NSMenuItem* item in self.statusMenu.itemArray)
+        {
+            if(nil != [item.submenu itemWithTag:profilesManage])
+            {
+                profilesItem = item;
+                break;
+            }
+        }
+    }
+
+    //add top-level Profiles menu (with current profile indicator at top)
+    if(nil != profilesItem)
+    {
+        NSMenuItem* mainProfilesItem = [profilesItem copy];
+        NSMenu* profilesSubmenu = mainProfilesItem.submenu;
+
+        //keep manual enable/disable control (e.g. for 'Switch' when no custom profiles exist)
+        profilesSubmenu.autoenablesItems = NO;
+
+        //locate copied 'Switch' submenu item
+        for(NSMenuItem* subItem in profilesSubmenu.itemArray)
+        {
+            if(nil != subItem.submenu)
+            {
+                self.mainProfileSwitchMenuItem = subItem;
+                break;
+            }
+        }
+
+        //prepend current profile status display + separator
+        NSMenuItem* profileStatusCopy = [[self.statusMenu itemWithTag:profile] copy];
+        if(nil != profileStatusCopy)
+        {
+            [profilesSubmenu insertItem:[NSMenuItem separatorItem] atIndex:0];
+            [profilesSubmenu insertItem:profileStatusCopy atIndex:0];
+        }
+
+        //save ref
+        self.mainProfilesMenu = profilesSubmenu;
+
+        //add to main menu
+        [mainMenu addItem:mainProfilesItem];
+    }
     
-    //init profiles items/sub-menu
-    [self setProfile];
+bail:
     
     return;
 }
@@ -171,11 +313,23 @@ enum menuItems
 //remove status item
 -(void)removeStatusItem
 {
-    //remove item
-    [[NSStatusBar systemStatusBar] removeStatusItem:self.statusItem];
+    //close popover if shown
+    if(YES == self.popover.shown)
+    {
+        [self.popover performClose:nil];
+    }
     
-    //unset
-    self.statusItem = nil;
+    //remove click monitor if active
+    [self removeClickMonitor];
+
+    //remove item
+    if(nil != self.statusItem)
+    {
+        [[NSStatusBar systemStatusBar] removeStatusItem:self.statusItem];
+
+        //unset
+        self.statusItem = nil;
+    }
     
     return;
 }
@@ -440,29 +594,13 @@ bail:
     return;
 }
 
-//set current profile
--(void)setProfile
+//populate a 'Switch' profiles submenu and toggle its parent item
+-(void)populateProfilesMenu:(NSMenu*)menu switchItem:(NSMenuItem*)switchItem profiles:(NSArray*)profiles current:(NSString*)current
 {
-    //current
-    NSString* current = [xpcDaemonClient getCurrentProfile];
-    
-    //profiles
-    NSMutableArray* profiles = [xpcDaemonClient getProfiles];
-    
-    //grab menu
-    NSMenu* menu = [((AppDelegate*)[[NSApplication sharedApplication] delegate]) profilesMenu];
-    
-    //set current profile
-    if(nil != current)
+    //sanity check
+    if(nil == menu)
     {
-        //set
-        [self.statusItem.menu itemWithTag:profile].title = [NSString stringWithFormat:NSLocalizedString(@"Profile: %@", @"Profile: %@"), current];
-    }
-    //otherwise (re)set to default
-    else
-    {
-        //set
-        [self.statusItem.menu itemWithTag:profile].title = NSLocalizedString(@"Profile: Default", @"Profile: Default");
+        return;
     }
     
     //reset profiles menu
@@ -473,10 +611,7 @@ bail:
     if(0 != profiles.count)
     {
         //enable
-        [[((AppDelegate*)[[NSApplication sharedApplication] delegate]) profileSwitchMenuItem] setEnabled:YES];
-        
-        //add default first/top
-        [profiles insertObject:NSLocalizedString(@"Default", @"Default") atIndex:0];
+        [switchItem setEnabled:YES];
         
         //add each name
         for(NSString *name in profiles)
@@ -521,9 +656,54 @@ bail:
     else
     {
         //disable
-        [[((AppDelegate*)[[NSApplication sharedApplication] delegate]) profileSwitchMenuItem] setEnabled:NO];
+        [switchItem setEnabled:NO];
+    }
+
+    return;
+}
+
+//set current profile
+-(void)setProfile
+{
+    //app delegate
+    AppDelegate* appDelegate = (AppDelegate*)[[NSApplication sharedApplication] delegate];
+
+    //current
+    NSString* current = [xpcDaemonClient getCurrentProfile];
+
+    //profiles
+    NSMutableArray* profiles = [xpcDaemonClient getProfiles];
+
+    //profile label
+    NSString* profileTitle = nil;
+
+    //set current profile
+    if(nil != current)
+    {
+        //set
+        profileTitle = [NSString stringWithFormat:NSLocalizedString(@"Profile: %@", @"Profile: %@"), current];
+    }
+    //otherwise (re)set to default
+    else
+    {
+        //set
+        profileTitle = NSLocalizedString(@"Profile: Default", @"Profile: Default");
+    }
+
+    //update status menu & main menu
+    [self.statusMenu itemWithTag:profile].title = profileTitle;
+    [self.mainProfilesMenu itemWithTag:profile].title = profileTitle;
+
+    //prepend 'Default' when custom profiles exist
+    if(0 != profiles.count)
+    {
+        [profiles insertObject:NSLocalizedString(@"Default", @"Default") atIndex:0];
     }
     
+    //populate status bar & main menu 'Switch' submenus
+    [self populateProfilesMenu:appDelegate.profilesMenu switchItem:appDelegate.profileSwitchMenuItem profiles:profiles current:current];
+    [self populateProfilesMenu:self.mainProfileSwitchMenuItem.submenu switchItem:self.mainProfileSwitchMenuItem profiles:profiles current:current];
+
     return;
 }
 
@@ -558,35 +738,38 @@ bail:
 // logic based on 'isEnabled' iVar
 -(void)setState
 {
+    //titles & icon
+    NSString* statusTitle = nil;
+    NSString* toggleTitle = nil;
+    NSString* iconName = nil;
+
     //dbg msg
     os_log_debug(logHandle, "setting state to: %@", (self.isDisabled) ? @"disabled" : @"enabled");
     
     //set to disabled
     if(YES == self.isDisabled)
     {
-        //update status
-        [self.statusItem.menu itemWithTag:status].title = NSLocalizedString(@"LuLu: disabled", @"LuLu: disabled");
-        
-        //set icon
-        self.statusItem.button.image = [NSImage imageNamed:@"StatusInactive"];
-        
-        //change toggle text
-        [self.statusItem.menu itemWithTag:toggle].title = NSLocalizedString(@"Enable", @"Enable");
+        statusTitle = NSLocalizedString(@"LuLu: disabled", @"LuLu: disabled");
+        toggleTitle = NSLocalizedString(@"Enable", @"Enable");
+        iconName = @"StatusInactive";
     }
-    
     //set to enabled
     else
     {
-        //update status
-        [self.statusItem.menu itemWithTag:status].title = NSLocalizedString(@"LuLu: enabled", @"LuLu: enabled");
-        
-        //set icon
-        self.statusItem.button.image = [NSImage imageNamed:@"StatusActive"];
-        
-        //change toggle text
-        [self.statusItem.menu itemWithTag:toggle].title = NSLocalizedString(@"Disable", @"Disable");
+        statusTitle = NSLocalizedString(@"LuLu: enabled", @"LuLu: enabled");
+        toggleTitle = NSLocalizedString(@"Disable", @"Disable");
+        iconName = @"StatusActive";
     }
     
+    //update status menu & main menu
+    [self.statusMenu itemWithTag:status].title = statusTitle;
+    [self.statusMenu itemWithTag:toggle].title = toggleTitle;
+    [self.mainAppMenu itemWithTag:status].title = statusTitle;
+    [self.mainAppMenu itemWithTag:toggle].title = toggleTitle;
+
+    //set icon (if status bar item is shown)
+    self.statusItem.button.image = [NSImage imageNamed:iconName];
+
     return;
 }
 
