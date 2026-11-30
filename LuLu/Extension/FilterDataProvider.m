@@ -1482,6 +1482,43 @@ bail:
            (YES == [self isLocalhostHostname:((NWHostEndpoint*)((NEFilterSocketFlow*)flow).remoteEndpoint).hostname]);
 }
 
+//flows from apps that use WebKit (Safari, any app w/ a WKWebView) are made by WebKit's (out-of-proc) networking helper
+// so if process is that (Apple) helper, return the app it's working for: the flow's effective process (see #970)
+// note: the effective pid isn't public (hence the KVC) ...and on any error, just stick w/ the helper
+-(Process*)webKitClient:(Process*)helper flow:(NEFilterFlow*)flow
+{
+    //client's pid, token, and process
+    pid_t pid = 0;
+    NSData* token = nil;
+    Process* client = nil;
+
+    //not WebKit's (Apple-signed) helper?
+    if( (Apple != [helper.csInfo[KEY_CS_SIGNER] intValue]) ||
+        (YES != [helper.csInfo[KEY_CS_ID] isEqualToString:@"com.apple.WebKit.Networking"]) )
+    {
+        return helper;
+    }
+
+    //flow's effective pid
+    if(YES == [flow respondsToSelector:NSSelectorFromString(@"epid")])
+    {
+        pid = [[flow valueForKey:@"epid"] intValue];
+    }
+
+    //create process obj for client
+    if( (pid > 0) && (pid != helper.pid) &&
+        (sizeof(audit_token_t) == (token = tokenForPid(pid)).length) )
+    {
+        client = [[Process alloc] init:(audit_token_t*)token.bytes];
+    }
+    if(nil == client) return helper;
+
+    //dbg msg
+    os_log_debug(logHandle, "process %d is WebKit's networking helper, so using its client: %d/%{public}@", helper.pid, client.pid, client.path);
+
+    return client;
+}
+
 //create process object
 -(Process*)createProcess:(NEFilterFlow*)flow
 {
@@ -1504,7 +1541,11 @@ bail:
         //bail
         goto bail;
     }
-    
+
+    //WebKit's networking helper?
+    // it makes the connections for Safari, and any app w/ a web view, so (try) use that app instead (see #970)
+    process = [self webKitClient:process flow:flow];
+
     //sync to add to cache
     @synchronized(self.cache) {
         
