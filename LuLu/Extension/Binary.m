@@ -76,7 +76,13 @@ extern os_log_t logHandle;
     if(nil != self.bundle)
     {
         //extract name
-        self.name = [self.bundle infoDictionary][@"CFBundleName"];
+        // ...ignoring it if it's not a string, as it's from the item's (untrusted) Info.plist
+        id bundleName = [self.bundle infoDictionary][@"CFBundleName"];
+        if(YES == [bundleName isKindOfClass:[NSString class]])
+        {
+            //save
+            self.name = bundleName;
+        }
     }
     
     //no app bundle || no 'CFBundleName'

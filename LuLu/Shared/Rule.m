@@ -77,6 +77,14 @@ EndpointType endpointTypeForAddress(NSString* address)
         
         //init name
         self.name = (nil != info[KEY_PROCESS_NAME]) ? info[KEY_PROCESS_NAME] : getProcessName(0, self.path);
+
+        //not a string?
+        // fall back to the path's, as a non-string name can't be decoded (and so breaks loading of *all* rules)
+        if(YES != [self.name isKindOfClass:[NSString class]])
+        {
+            //from path
+            self.name = [self.path lastPathComponent];
+        }
         
         //init signing info
         self.csInfo = info[KEY_CS_INFO];

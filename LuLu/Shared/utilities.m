@@ -302,6 +302,14 @@ NSString* getProcessName(pid_t pid, NSString* path)
         {
             //grab name from app's bundle
             processName = [appBundle infoDictionary][@"CFBundleName"];
+
+            //not a string?
+            // ignore, as it's from the item's (untrusted) Info.plist
+            if(YES != [processName isKindOfClass:[NSString class]])
+            {
+                //unset
+                processName = nil;
+            }
         }
     }
     
@@ -1737,11 +1745,22 @@ BOOL isSimulatorBinary(NSString* path)
     if(@available(macOS 13.0, *))
     {
         //parse each slice
-        // note: apple's API handles the (fat) parsing, mapping, & validation
+        // note: apple's API handles the (fat) parsing & mapping, but not validation of each slice (done below)
         macho_for_each_slice(path.fileSystemRepresentation, ^(const struct mach_header* slice, uint64_t sliceFileOffset, size_t size, bool* stop) {
 
             //load command
             const struct load_command* command = NULL;
+
+            //end of load commands
+            uintptr_t end = 0;
+
+            //too small for a header?
+            // note: the API doesn't validate the slice's header/load commands, so we have to (the binary is untrusted)
+            if(size < sizeof(struct mach_header_64))
+            {
+                //skip slice
+                return;
+            }
 
             //load commands start directly after the header
             // note: 64-bit only (32-bit can't run on macOS 10.15+ anyway)
@@ -1751,15 +1770,35 @@ BOOL isSimulatorBinary(NSString* path)
                 return;
             }
 
+            //load commands don't fit in slice?
+            if(slice->sizeofcmds > (size - sizeof(struct mach_header_64)))
+            {
+                //skip slice
+                return;
+            }
+
             //init
             command = (const struct load_command*)((uintptr_t)slice + sizeof(struct mach_header_64));
+
+            //init end
+            end = (uintptr_t)command + slice->sizeofcmds;
 
             //scan load commands for 'LC_BUILD_VERSION'
             for(uint32_t i = 0; i < slice->ncmds; i++)
             {
+                //malformed?
+                // command (header) has to fit, and its size has to be sane & fit too ...otherwise stop scanning slice
+                if( ((end - (uintptr_t)command) < sizeof(struct load_command)) ||
+                    (command->cmdsize < sizeof(struct load_command)) ||
+                    (command->cmdsize > (end - (uintptr_t)command)) )
+                {
+                    return;
+                }
+
                 //build version?
                 // check if built for a simulator platform
-                if(LC_BUILD_VERSION == command->cmd)
+                if( (LC_BUILD_VERSION == command->cmd) &&
+                    (command->cmdsize >= sizeof(struct build_version_command)) )
                 {
                     //platform
                     uint32_t platform = ((const struct build_version_command*)command)->platform;
@@ -1782,10 +1821,6 @@ BOOL isSimulatorBinary(NSString* path)
                         return;
                     }
                 }
-
-                //malformed?
-                // ...stop scanning slice
-                if(0 == command->cmdsize) return;
 
                 //next
                 command = (const struct load_command*)((uintptr_t)command + command->cmdsize);
