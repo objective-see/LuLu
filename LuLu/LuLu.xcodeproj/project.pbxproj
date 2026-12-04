@@ -73,6 +73,7 @@
 		CDD7853D255609AC001BB0BE /* BlockOrAllowList.m in Sources */ = {isa = PBXBuildFile; fileRef = CDD7853C255609AC001BB0BE /* BlockOrAllowList.m */; };
 		CDD992D72C4EC30000A1B406 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = CDD992D62C4EC30000A1B406 /* InfoPlist.xcstrings */; };
 		CDEA3AD22E0724EC00FDD0C0 /* Profiles.m in Sources */ = {isa = PBXBuildFile; fileRef = CDEA3AD12E0724EC00FDD0C0 /* Profiles.m */; };
+		CDC11A032F00000000C11000 /* CLI.m in Sources */ = {isa = PBXBuildFile; fileRef = CDC11A022F00000000C11000 /* CLI.m */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -228,6 +229,8 @@
 		CDD992D62C4EC30000A1B406 /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
 		CDEA3AD02E0724EC00FDD0C0 /* Profiles.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Profiles.h; sourceTree = "<group>"; };
 		CDEA3AD12E0724EC00FDD0C0 /* Profiles.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Profiles.m; sourceTree = "<group>"; };
+		CDC11A012F00000000C11000 /* CLI.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = CLI.h; sourceTree = "<group>"; };
+		CDC11A022F00000000C11000 /* CLI.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = CLI.m; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -320,6 +323,8 @@
 				CDC378C8250C83F100314064 /* Binaries */,
 				CDB909EC2B72BC2E0043FEB4 /* Configure.h */,
 				CDB909EA2B72BC230043FEB4 /* Configure.m */,
+				CDC11A012F00000000C11000 /* CLI.h */,
+				CDC11A022F00000000C11000 /* CLI.m */,
 				CDC378C5250C66C200314064 /* Extension.h */,
 				CDC378C6250C66C300314064 /* Extension.m */,
 				CDB2CC2324D61A5000D0EECE /* Info.plist */,
@@ -558,6 +563,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				CDA136E524F0DA43005AD424 /* Rule.m in Sources */,
+				CDC11A032F00000000C11000 /* CLI.m in Sources */,
 				CDA136D124F0DA0E005AD424 /* Update.m in Sources */,
 				CDA136D224F0DA0E005AD424 /* UpdateWindowController.m in Sources */,
 				CDA136D324F0DA0E005AD424 /* AboutWindowController.m in Sources */,
