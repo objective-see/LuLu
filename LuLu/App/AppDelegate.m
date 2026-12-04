@@ -769,32 +769,45 @@ bail:
     os_log_debug(logHandle, "method '%s' invoked", __PRETTY_FUNCTION__);
     
     //should run with icon?
-    // init and show status bar item
+    // init (if needed) and show status bar item
     if(YES != [preferences[PREF_NO_ICON_MODE] boolValue])
     {
+        //not yet initialized?
+        if(nil == self.statusBarItemController)
+        {
+            //dbg msg
+            os_log_debug(logHandle, "initializing status bar item/menu");
+
+            //alloc/load status bar icon/menu
+            statusBarItemController = [[StatusBarItem alloc] init:self.statusMenu preferences:(NSDictionary*)preferences];
+
+            //done
+            goto bail;
+        }
+
         //already showing?
-        if(nil != self.statusBarItemController)
+        if(nil != self.statusBarItemController.statusItem)
         {
             //bail
             goto bail;
         }
         
         //dbg msg
-        os_log_debug(logHandle, "initializing status bar item/menu");
+        os_log_debug(logHandle, "creating status bar item");
         
-        //alloc/load status bar icon/menu
-        statusBarItemController = [[StatusBarItem alloc] init:self.statusMenu preferences:(NSDictionary*)preferences];
+        //show status bar item
+        [self.statusBarItemController createStatusItem];
     }
     
     //run without icon
-    // remove status bar item
+    // remove status bar item (keep controller alive for main menu)
     else
     {
         //dbg msg
-        os_log_debug(logHandle, "removing status bar item/menu");
+        os_log_debug(logHandle, "removing status bar item");
         
         //already removed?
-        if(nil == self.statusBarItemController)
+        if(nil == self.statusBarItemController.statusItem)
         {
             //bail
             goto bail;
@@ -802,9 +815,6 @@ bail:
         
         //remove status item
         [self.statusBarItemController removeStatusItem];
-        
-        //unset
-        self.statusBarItemController = nil;
     }
     
 bail:
@@ -896,20 +906,11 @@ bail:
     //dbg msg
     os_log_debug(logHandle, "loaded preferences %{public}@", preferences);
     
-    //run with status bar icon?
-    if(YES != [preferences[PREF_NO_ICON_MODE] boolValue])
-    {
-        //alloc/load nib
-        statusBarItemController = [[StatusBarItem alloc] init:self.statusMenu preferences:(NSDictionary*)preferences];
-        
-        //dbg msg
-        os_log_debug(logHandle, "initialized/loaded status bar (icon/menu)");
-    }
-    else
-    {
-        //dbg msg
-        os_log_debug(logHandle, "running in 'no icon' mode (so no need for status bar)");
-    }
+    //init menu controller (populates main menu, and status bar icon unless in 'no icon' mode)
+    statusBarItemController = [[StatusBarItem alloc] init:self.statusMenu preferences:(NSDictionary*)preferences];
+
+    //dbg msg
+    os_log_debug(logHandle, "initialized menus (no icon mode: %d)", [preferences[PREF_NO_ICON_MODE] boolValue]);
     
     //cleanup any expired/temp rules
     [xpcDaemonClient cleanupRules:NO];
