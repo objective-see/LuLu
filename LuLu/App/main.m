@@ -6,6 +6,7 @@
 //  Copyright (c) 2020 Objective-See. All rights reserved.
 //
 
+#import "CLI.h"
 #import "consts.h"
 #import "utilities.h"
 #import "Configure.h"
@@ -192,6 +193,14 @@ int main(int argc, const char * argv[]) {
         //dbg msg(s)
         os_log_debug(logHandle, "started: %{public}@ (pid: %d / uid: %d)", NSProcessInfo.processInfo.arguments.firstObject, getpid(), getuid());
         os_log_debug(logHandle, "arguments: %{public}@", NSProcessInfo.processInfo.arguments);
+    
+        /* cmdline (read-only) queries - for rules/explain */
+        // note: these never change anything, nor talk to the network extension
+        if(YES == cliIsQuery(NSProcessInfo.processInfo.arguments))
+        {
+            //run & exit
+            return cliQuery(NSProcessInfo.processInfo.arguments);
+        }
     
         /* cmdline interface - for install/upgrade/uninstall/quit */
         // note: run off the main thread, w/ the main run loop kept alive, as the network extension framework
