@@ -175,6 +175,11 @@ EndpointType endpointTypeForAddress(NSString* address)
 // note: this matches process' generate key algo
 -(NSString*)generateKey
 {
+    return [self.class generateKeyForPath:self.path csInfo:self.csInfo];
+}
+
++(NSString *)generateKeyForPath:(NSString *)path csInfo:(NSDictionary *)csInfo
+{
     //id
     NSString* key = nil;
     
@@ -182,10 +187,10 @@ EndpointType endpointTypeForAddress(NSString* address)
     NSInteger signer = None;
     
     //cs info?
-    if(nil != self.csInfo)
+    if(nil != csInfo)
     {
         //extract signer
-        signer = [self.csInfo[KEY_CS_SIGNER] intValue];
+        signer = [csInfo[KEY_CS_SIGNER] intValue];
         
         //apple/app store
         // just use cs id
@@ -193,7 +198,7 @@ EndpointType endpointTypeForAddress(NSString* address)
             (AppStore == signer) )
         {
             //set key
-            key = self.csInfo[KEY_CS_ID];
+            key = csInfo[KEY_CS_ID];
         }
         
         //dev id?
@@ -201,11 +206,11 @@ EndpointType endpointTypeForAddress(NSString* address)
         else if(DevID == signer)
         {
             //check for cs id/auths
-            if( (0 != [self.csInfo[KEY_CS_ID] length]) &&
-                (0 != [self.csInfo[KEY_CS_AUTHS] count]) )
+            if( (0 != [csInfo[KEY_CS_ID] length]) &&
+                (0 != [csInfo[KEY_CS_AUTHS] count]) )
             {
                 //set
-                key = [NSString stringWithFormat:@"%@:%@", self.csInfo[KEY_CS_ID], [self.csInfo[KEY_CS_AUTHS] firstObject]];
+                key = [NSString stringWithFormat:@"%@:%@", csInfo[KEY_CS_ID], [csInfo[KEY_CS_AUTHS] firstObject]];
             }
         }
     }
@@ -215,7 +220,7 @@ EndpointType endpointTypeForAddress(NSString* address)
     if(0 == key.length)
     {
         //set
-        key = self.path;
+        key = path;
     }
     
     //dbg msg
