@@ -171,6 +171,10 @@ typedef NS_ENUM(NSInteger, EndpointType) {
 #define PREF_NO_ICON_MODE @"noIconMode"
 
 //prefs
+// show network traffic in the status bar (app-local NSUserDefaults)
+#define PREF_SHOW_TRAFFIC @"showTraffic"
+
+//prefs
 // no VT mode
 #define PREF_NO_VT_MODE @"noVTMode"
 

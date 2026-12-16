@@ -41,3 +41,15 @@ This directory contains tests for the passive mode FQDN rule creation improvemen
 - `test_passive_mode_improvements.m` - Comprehensive test suite
 - `run_passive_mode_tests.sh` - Build and run script
 - `README.md` - This file
+
+## Traffic formatter tests
+
+Tests for the status bar network traffic rate formatting live alongside the
+passive mode tests:
+
+```bash
+./run_traffic_tests.sh
+```
+
+`test_traffic_formatter.m` covers byte/second formatting and the compact
+`↑upload ↓download` status title.

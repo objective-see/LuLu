@@ -13,6 +13,9 @@
 #import "AppDelegate.h"
 #import "StatusBarItem.h"
 #import "StatusBarPopoverController.h"
+#import "TrafficFormatter.h"
+
+@import ObjectiveS;
 
 /* GLOBALS */
 
@@ -36,6 +39,8 @@ enum menuItems
     profilesManage,
     prefs,
     monitor,
+    traffic,
+    trafficGraph,
     quit,
     uninstall,
     support,
@@ -47,6 +52,11 @@ enum menuItems
 @synthesize isDisabled;
 @synthesize statusItem;
 @synthesize rulesMenuController;
+@synthesize trafficEnabled;
+@synthesize trafficMonitor;
+@synthesize trafficPopover;
+@synthesize trafficMenuItem;
+@synthesize trafficGraphMenuItem;
 
 //init method
 // set some intial flags, init daemon comms, etc.
@@ -95,6 +105,9 @@ enum menuItems
     
         //set initial menu state
         [self setState];
+        
+        //set initial network traffic state (app-local preference)
+        [self updateTrafficDisplay:[[NSUserDefaults standardUserDefaults] boolForKey:PREF_SHOW_TRAFFIC]];
     }
     
     return self;
@@ -109,6 +122,32 @@ enum menuItems
     //set menu / delegate
     self.statusItem.menu = menu;
     self.statusItem.menu.delegate = self;
+    
+    //add network traffic items
+    // inserted before the separator preceding 'Quit'
+    trafficMenuItem = [[NSMenuItem alloc] initWithTitle:NSLocalizedString(@"Show Network Traffic", @"Show Network Traffic") action:nil keyEquivalent:@""];
+    trafficMenuItem.tag = traffic;
+    
+    trafficGraphMenuItem = [[NSMenuItem alloc] initWithTitle:NSLocalizedString(@"Show Traffic Graph...", @"Show Traffic Graph...") action:nil keyEquivalent:@""];
+    trafficGraphMenuItem.tag = trafficGraph;
+    trafficGraphMenuItem.enabled = NO;
+    
+    NSInteger insertIndex = [menu indexOfItemWithTag:quit];
+    if(insertIndex > 0)
+    {
+        if(YES == [menu itemAtIndex:(insertIndex - 1)].isSeparatorItem)
+        {
+            insertIndex--;
+        }
+        
+        [menu insertItem:trafficGraphMenuItem atIndex:insertIndex];
+        [menu insertItem:trafficMenuItem atIndex:insertIndex];
+    }
+    else
+    {
+        [menu addItem:trafficMenuItem];
+        [menu addItem:trafficGraphMenuItem];
+    }
     
     //set handler for each menu item
     [self setMenuHandler:menu];
@@ -135,6 +174,13 @@ enum menuItems
     {
         //close
         [self.popover performClose:nil];
+    }
+    
+    //close traffic graph
+    if(YES == self.trafficPopover.shown)
+    {
+        //close
+        [self.trafficPopover close];
     }
     
     return;
@@ -171,6 +217,17 @@ enum menuItems
 //remove status item
 -(void)removeStatusItem
 {
+    //stop traffic monitor
+    [self.trafficMonitor stop];
+    self.trafficMonitor = nil;
+    
+    //close graph
+    if(YES == self.trafficPopover.shown)
+    {
+        [self.trafficPopover close];
+    }
+    self.trafficPopover = nil;
+    
     //remove item
     [[NSStatusBar systemStatusBar] removeStatusItem:self.statusItem];
     
@@ -412,6 +469,22 @@ enum menuItems
             break;
         }
             
+        //toggle network traffic display
+        case traffic:
+        {
+            BOOL enabled = !self.trafficEnabled;
+            [[NSUserDefaults standardUserDefaults] setBool:enabled forKey:PREF_SHOW_TRAFFIC];
+            [self updateTrafficDisplay:enabled];
+            
+            break;
+        }
+            
+        //show traffic graph
+        case trafficGraph:
+            [self showTrafficGraph];
+            
+            break;
+            
         //quit
         case quit:
             [((AppDelegate*)[[NSApplication sharedApplication] delegate]) quit:sender];
@@ -553,6 +626,142 @@ bail:
     return;
 }
 
+
+//enable/disable network traffic display
+// uses Objective-S's Swift concurrency bridge for sampling and (optionally) Swift Charts
+-(void)updateTrafficDisplay:(BOOL)enabled
+{
+    //update menu state
+    self.trafficMenuItem.state = enabled ? NSControlStateValueOn : NSControlStateValueOff;
+    self.trafficGraphMenuItem.enabled = enabled;
+    
+    //no change?
+    if( (enabled == self.trafficEnabled) &&
+        ((YES == enabled) ? (nil != self.trafficMonitor) : (nil == self.trafficMonitor)) )
+    {
+        return;
+    }
+    
+    //set
+    self.trafficEnabled = enabled;
+    
+    //enabled?
+    if(YES == enabled)
+    {
+        //variable width status item w/ compact text
+        [self.statusItem setLength:NSVariableStatusItemLength];
+        self.statusItem.button.font = [NSFont monospacedDigitSystemFontOfSize:11.0 weight:NSFontWeightRegular];
+        self.statusItem.button.imagePosition = NSImageLeading;
+        self.statusItem.button.title = [TrafficFormatter statusTitleForUpload:0 download:0];
+        
+        //monitor
+        if(nil == self.trafficMonitor)
+        {
+            self.trafficMonitor = [[TrafficMonitor alloc] init];
+        }
+        
+        __weak typeof(self) weakSelf = self;
+        [self.trafficMonitor startWithHandler:^(TrafficSample* sample) {
+            weakSelf.statusItem.button.title = [TrafficFormatter statusTitleForUpload:sample.uploadBytesPerSecond download:sample.downloadBytesPerSecond];
+        }];
+    }
+    else
+    {
+        //stop
+        [self.trafficMonitor stop];
+        self.trafficMonitor = nil;
+        
+        //close graph
+        if(YES == self.trafficPopover.shown)
+        {
+            [self.trafficPopover close];
+        }
+        self.trafficPopover = nil;
+        
+        //restore square icon
+        self.statusItem.button.title = @"";
+        self.statusItem.button.imagePosition = NSImageOnly;
+        [self.statusItem setLength:NSSquareStatusItemLength];
+    }
+    
+    return;
+}
+
+//show traffic graph
+// SwiftUI + Swift Charts stacked area chart hosted through Objective-S (OSHost / OSChart)
+-(void)showTrafficGraph
+{
+    //samples
+    NSArray<TrafficSample*>* samples = self.trafficMonitor.samples;
+    TrafficSample* latest = samples.lastObject;
+    
+    //series values (KB/s, one sample per second, chronological)
+    NSMutableArray<NSNumber*>* uploadValues = [NSMutableArray arrayWithCapacity:samples.count];
+    NSMutableArray<NSNumber*>* downloadValues = [NSMutableArray arrayWithCapacity:samples.count];
+    for(TrafficSample* sample in samples)
+    {
+        [uploadValues addObject:@(((double)sample.uploadBytesPerSecond) / 1024.0)];
+        [downloadValues addObject:@(((double)sample.downloadBytesPerSecond) / 1024.0)];
+    }
+    
+    //no samples (yet)?
+    if(0 == samples.count)
+    {
+        [uploadValues addObject:@0.0];
+        [downloadValues addObject:@0.0];
+    }
+    
+    //colors
+    OSColor* uploadColor = [OSColor colorWithRed:1.0 green:0.62 blue:0.04 alpha:1.0];
+    OSColor* downloadColor = [OSColor blue];
+    
+    //series (download on the bottom, upload stacked on top)
+    OSChartSeries* downloadSeries = [OSChartSeries seriesWithName:NSLocalizedString(@"Download", @"Download") values:downloadValues color:downloadColor];
+    OSChartSeries* uploadSeries = [OSChartSeries seriesWithName:NSLocalizedString(@"Upload", @"Upload") values:uploadValues color:uploadColor];
+    
+    //title
+    OSView* title = [[OSText text:NSLocalizedString(@"Network Traffic", @"Network Traffic")] fontWithSize:16.0];
+    
+    //subtitle
+    OSView* subtitle = [[OSText text:NSLocalizedString(@"Last 60 seconds · stacked throughput", @"Last 60 seconds · stacked throughput")] foregroundColor:[OSColor secondaryLabel]];
+    
+    //latest values + legend (color-coded; right edge of chart matches these)
+    NSString* uploadText = [NSString stringWithFormat:NSLocalizedString(@"● Upload ↑ %@", @"● Upload ↑ %@"), [TrafficFormatter formatBytesPerSecond:(nil != latest) ? latest.uploadBytesPerSecond : 0]];
+    NSString* downloadText = [NSString stringWithFormat:NSLocalizedString(@"● Download ↓ %@", @"● Download ↓ %@"), [TrafficFormatter formatBytesPerSecond:(nil != latest) ? latest.downloadBytesPerSecond : 0]];
+    OSView* uploadLegend = [[OSText text:uploadText] foregroundColor:uploadColor];
+    OSView* downloadLegend = [[OSText text:downloadText] foregroundColor:downloadColor];
+    OSStack* legend = [OSStack horizontal:@[downloadLegend, uploadLegend] spacing:16.0];
+    
+    //chart (macOS 13+)
+    OSView* chart = nil;
+    if(@available(macOS 13.0, *))
+    {
+        chart = [OSChart stackedAreaChart:@[downloadSeries, uploadSeries] valueLabel:@"KB/s"];
+    }
+    else
+    {
+        chart = [OSText text:NSLocalizedString(@"Traffic graph requires macOS 13 or newer.", @"Traffic graph requires macOS 13 or newer.")];
+    }
+    
+    //root
+    OSStack* stack = [OSStack vertical:@[title, subtitle, legend, chart] spacing:10.0];
+    OSView* root = [[stack padding:16.0] frameWithWidth:380.0 height:340.0];
+    
+    //host
+    OSHost* host = [[OSHost alloc] initWithRootView:root];
+    
+    //popover
+    if(YES == self.trafficPopover.shown)
+    {
+        [self.trafficPopover close];
+    }
+    self.trafficPopover = [[NSPopover alloc] init];
+    self.trafficPopover.contentViewController = host;
+    self.trafficPopover.behavior = NSPopoverBehaviorTransient;
+    [self.trafficPopover showRelativeToRect:self.statusItem.button.bounds ofView:self.statusItem.button preferredEdge:NSMinYEdge];
+    
+    return;
+}
 
 //set menu status
 // logic based on 'isEnabled' iVar

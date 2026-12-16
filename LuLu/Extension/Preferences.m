@@ -156,6 +156,14 @@ bail:
         shouldSave = YES;
     }
     
+    //PREF_SHOW_TRAFFIC: default to NO
+    if(!self.preferences[PREF_SHOW_TRAFFIC]) {
+    
+        //set default
+        self.preferences[PREF_SHOW_TRAFFIC] = @NO;
+        shouldSave = YES;
+    }
+    
     //could add any others here...
     
     //save

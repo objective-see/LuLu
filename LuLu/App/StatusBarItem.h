@@ -12,6 +12,7 @@
 @import OSLog;
 
 #import "RulesMenuController.h"
+#import "TrafficMonitor.h"
 
 @interface StatusBarItem : NSObject <NSPopoverDelegate, NSMenuDelegate>
 {
@@ -34,6 +35,13 @@
 //disabled flag
 @property BOOL isDisabled;
 
+//network traffic
+@property(nonatomic, assign) BOOL trafficEnabled;
+@property(nonatomic, strong) TrafficMonitor* trafficMonitor;
+@property(nonatomic, retain) NSPopover* trafficPopover;
+@property(nonatomic, strong) NSMenuItem* trafficMenuItem;
+@property(nonatomic, strong) NSMenuItem* trafficGraphMenuItem;
+
 /* METHODS */
 
 //remove status item
@@ -44,5 +52,11 @@
 
 //set to current profile
 -(void)setProfile;
+
+//enable/disable network traffic display
+-(void)updateTrafficDisplay:(BOOL)enabled;
+
+//show network traffic graph
+-(void)showTrafficGraph;
 
 @end

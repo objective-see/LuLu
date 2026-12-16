@@ -1,0 +1,15 @@
+{
+  "originHash" : "08315bf644c07512d9f15917f7dfaa4ade08d18a9706b164026d60aca2af5afb",
+  "pins" : [
+    {
+      "identity" : "objective-s",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/kaindrs/Objective-S.git",
+      "state" : {
+        "revision" : "0c0f6e7a75f8039d72bc4883874149e3dc44e5f1",
+        "version" : "0.1.0"
+      }
+    }
+  ],
+  "version" : 3
+}

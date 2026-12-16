@@ -775,6 +775,9 @@ bail:
         //already showing?
         if(nil != self.statusBarItemController)
         {
+            //update network traffic pref
+            [self.statusBarItemController setTrafficEnabled:[preferences[PREF_SHOW_TRAFFIC] boolValue]];
+            
             //bail
             goto bail;
         }
