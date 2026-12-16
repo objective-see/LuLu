@@ -7,6 +7,9 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		178E0542E898B1E3B553A0F2 /* TrafficFormatter.m in Sources */ = {isa = PBXBuildFile; fileRef = 4AAF61D3D5BA6175BE7C6C87 /* TrafficFormatter.m */; };
+		929D1D687B677ADBD6736E43 /* ObjectiveS in Frameworks */ = {isa = PBXBuildFile; productRef = 55446290139CB83497254891 /* ObjectiveS */; };
+		C5CDF982E9B0D82D768458A9 /* TrafficMonitor.m in Sources */ = {isa = PBXBuildFile; fileRef = 0811DE4455D69B5EB1C57DD5 /* TrafficMonitor.m */; };
 		CD0070262C3954220011979F /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = CD0070252C3954220011979F /* Localizable.xcstrings */; };
 		CD0070272C3954220011979F /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = CD0070252C3954220011979F /* Localizable.xcstrings */; };
 		CD00702C2C3956F50011979F /* Welcome.xib in Resources */ = {isa = PBXBuildFile; fileRef = CD00702B2C3956F50011979F /* Welcome.xib */; };
@@ -100,6 +103,10 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		0811DE4455D69B5EB1C57DD5 /* TrafficMonitor.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = TrafficMonitor.m; sourceTree = "<group>"; };
+		131FFEC5F1CAAE25FAD92CA7 /* TrafficMonitor.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = TrafficMonitor.h; sourceTree = "<group>"; };
+		4AAF61D3D5BA6175BE7C6C87 /* TrafficFormatter.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = TrafficFormatter.m; sourceTree = "<group>"; };
+		55B606BA5D2D9C11DE79B095 /* TrafficFormatter.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = TrafficFormatter.h; sourceTree = "<group>"; };
 		CD0070252C3954220011979F /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; name = Localizable.xcstrings; path = Shared/Localizable.xcstrings; sourceTree = "<group>"; };
 		CD00702A2C3956F50011979F /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = Base; path = Base.lproj/Welcome.xib; sourceTree = "<group>"; };
 		CD00702D2C3956F50011979F /* mul */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; name = mul; path = mul.lproj/Welcome.xcstrings; sourceTree = "<group>"; };
@@ -236,6 +243,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				CDB2CC4424DBE48100D0EECE /* NetworkExtension.framework in Frameworks */,
+				929D1D687B677ADBD6736E43 /* ObjectiveS in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -371,6 +379,10 @@
 				CDA136CF24F0D9C1005AD424 /* XPCDaemonClient.m */,
 				CDA136CB24F0D94F005AD424 /* XPCUser.h */,
 				CDA136CC24F0D94F005AD424 /* XPCUser.m */,
+				131FFEC5F1CAAE25FAD92CA7 /* TrafficMonitor.h */,
+				0811DE4455D69B5EB1C57DD5 /* TrafficMonitor.m */,
+				55B606BA5D2D9C11DE79B095 /* TrafficFormatter.h */,
+				4AAF61D3D5BA6175BE7C6C87 /* TrafficFormatter.m */,
 			);
 			path = App;
 			sourceTree = "<group>";
@@ -448,6 +460,9 @@
 				CDB2CC3D24D61B3900D0EECE /* PBXTargetDependency */,
 			);
 			name = LuLu;
+			packageProductDependencies = (
+				55446290139CB83497254891 /* ObjectiveS */,
+			);
 			productName = TestExtension;
 			productReference = CDB2CC1824D61A4E00D0EECE /* LuLu.app */;
 			productType = "com.apple.product-type.application";
@@ -508,6 +523,9 @@
 				el,
 			);
 			mainGroup = CDB2CC0F24D61A4E00D0EECE;
+			packageReferences = (
+				910C7D9CE35612F5561E54E0 /* XCRemoteSwiftPackageReference "Objective-S" */,
+			);
 			productRefGroup = CDB2CC1924D61A4E00D0EECE /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -572,6 +590,8 @@
 				CDA136DD24F0DA0F005AD424 /* ParentsWindowController.m in Sources */,
 				CDA136DE24F0DA0F005AD424 /* SigningInfoViewController.m in Sources */,
 				CDA136DF24F0DA0F005AD424 /* StatusBarItem.m in Sources */,
+				178E0542E898B1E3B553A0F2 /* TrafficFormatter.m in Sources */,
+				C5CDF982E9B0D82D768458A9 /* TrafficMonitor.m in Sources */,
 				CDA136E024F0DA0F005AD424 /* StatusBarPopoverController.m in Sources */,
 				CDCAA96C2B69DC3700FE27DD /* RulesMenuController.m in Sources */,
 				CDA136D024F0D9C1005AD424 /* XPCDaemonClient.m in Sources */,
@@ -851,6 +871,7 @@
 		CDB2CC2A24D61A5000D0EECE /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = App/App.entitlements;
 				CODE_SIGN_IDENTITY = "Developer ID Application";
@@ -871,7 +892,7 @@
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MACOSX_DEPLOYMENT_TARGET = 10.15;
 				MARKETING_VERSION = 4.6.0;
-				ONLY_ACTIVE_ARCH = NO;
+				ONLY_ACTIVE_ARCH = YES;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.objective-see.lulu.app";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "LuLu Application";
@@ -883,6 +904,7 @@
 		CDB2CC2B24D61A5000D0EECE /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = App/App.entitlements;
 				CODE_SIGN_IDENTITY = "Developer ID Application";
@@ -1005,6 +1027,24 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+/* Begin XCRemoteSwiftPackageReference section */
+		910C7D9CE35612F5561E54E0 /* XCRemoteSwiftPackageReference "Objective-S" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/kaindrs/Objective-S.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 0.1.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		55446290139CB83497254891 /* ObjectiveS */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 910C7D9CE35612F5561E54E0 /* XCRemoteSwiftPackageReference "Objective-S" */;
+			productName = ObjectiveS;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = CDB2CC1024D61A4E00D0EECE /* Project object */;
 }

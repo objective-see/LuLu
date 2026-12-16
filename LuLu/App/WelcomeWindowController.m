@@ -101,7 +101,7 @@ extern os_log_t logHandle;
     if(SHOW_SUPPORT == ((NSButton*)sender).tag)
     {
         //capture
-        self.preferences = @{PREF_ALLOW_APPLE:[NSNumber numberWithBool:(NSControlStateValueOn == self.configurePage.allowApple.state)], PREF_ALLOW_INSTALLED: [NSNumber numberWithBool:(NSControlStateValueOn == self.configurePage.allowInstalled.state)], PREF_ALLOW_DNS: [NSNumber numberWithBool:(NSControlStateValueOn == self.configurePage.allowDNS.state)], PREF_ALLOW_LOCALHOST:@YES, PREF_ALLOW_SIMULATOR:@NO, PREF_PASSIVE_MODE:@NO, PREF_PASSIVE_MODE_ACTION:@0, PREF_BLOCK_MODE:@NO, PREF_NO_ICON_MODE:@NO, PREF_NO_VT_MODE:@NO, PREF_NO_UPDATE_MODE:@NO, PREF_INSTALL_TIMESTAMP:[NSDate date]};
+        self.preferences = @{PREF_ALLOW_APPLE:[NSNumber numberWithBool:(NSControlStateValueOn == self.configurePage.allowApple.state)], PREF_ALLOW_INSTALLED: [NSNumber numberWithBool:(NSControlStateValueOn == self.configurePage.allowInstalled.state)], PREF_ALLOW_DNS: [NSNumber numberWithBool:(NSControlStateValueOn == self.configurePage.allowDNS.state)], PREF_ALLOW_LOCALHOST:@YES, PREF_ALLOW_SIMULATOR:@NO, PREF_PASSIVE_MODE:@NO, PREF_PASSIVE_MODE_ACTION:@0, PREF_BLOCK_MODE:@NO, PREF_NO_ICON_MODE:@NO, PREF_SHOW_TRAFFIC:@NO, PREF_NO_VT_MODE:@NO, PREF_NO_UPDATE_MODE:@NO, PREF_INSTALL_TIMESTAMP:[NSDate date]};
     }
     
     //set next view
