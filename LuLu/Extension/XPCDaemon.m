@@ -15,6 +15,7 @@
 #import "XPCDaemon.h"
 #import "utilities.h"
 #import "Preferences.h"
+#import "SelfDefense.h"
 #import "WildcardPath.h"
 
 //global rules obj
@@ -28,6 +29,9 @@ extern Profiles* profiles;
 
 //global prefs obj
 extern Preferences* preferences;
+
+//self-defense
+extern SelfDefense* selfDefense;
 
 //global log handle
 extern os_log_t logHandle;
@@ -92,7 +96,11 @@ extern os_log_t logHandle;
     os_log_debug(logHandle, "XPC request: '%s'", __PRETTY_FUNCTION__);
     
     //archive rules
-    archivedRules = [NSKeyedArchiver archivedDataWithRootObject:rules.rules requiringSecureCoding:YES error:&error];
+    // under lock, as rules may be mutated concurrently (e.g. temp rule added/reaped)
+    @synchronized(rules)
+    {
+        archivedRules = [NSKeyedArchiver archivedDataWithRootObject:rules.rules requiringSecureCoding:YES error:&error];
+    }
     if(nil == archivedRules)
     {
         //err msg
@@ -463,6 +471,22 @@ bail:
     
     reply(wasDeleted);
     
+    return;
+}
+
+//get self-defense status
+// if enabled but not (yet) active, (re)tries to start it first, e.g. as full disk access may now be granted
+-(void)selfDefenseStatus:(void (^)(NSInteger))reply
+{
+    //enabled?
+    // (re)start, which is a no-op if already active
+    if(YES == [preferences.preferences[PREF_SELF_DEFENSE] boolValue])
+    {
+        reply([selfDefense start]);
+        return;
+    }
+
+    reply([selfDefense status]);
     return;
 }
 

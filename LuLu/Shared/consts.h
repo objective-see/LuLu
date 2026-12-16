@@ -77,8 +77,17 @@ typedef NS_ENUM(NSInteger, EndpointType) {
 //client enabled
 #define STATUS_CLIENT_ENABLED 1
 
-//daemon mach name
-#define DAEMON_MACH_SERVICE @"VBG97UB4TA.com.objective-see.lulu"
+//system settings: login items & extensions (macOS 13+)
+#define SETTINGS_EXTENSIONS_URL @"x-apple.systempreferences:com.apple.LoginItems-Settings.extension"
+
+//system settings: security & privacy (pre-macOS 13)
+#define SETTINGS_SECURITY_URL @"x-apple.systempreferences:com.apple.preference.security?General"
+
+//system settings: full disk access
+#define SETTINGS_FDA_URL @"x-apple.systempreferences:com.apple.preference.security?Privacy_AllFiles"
+
+//extension (bundle) path, within app
+#define EXT_BUNDLE_PATH @"Contents/Library/SystemExtensions/com.objective-see.lulu.extension.systemextension"
 
 //rule state; not found
 #define RULE_STATE_NOT_FOUND -1
@@ -221,6 +230,33 @@ typedef NS_ENUM(NSInteger, EndpointType) {
 // not really a 'pref' but need to save it
 #define PREF_ALERT_LAST_RULE_DURATION @"alertLastRuleDuration"
 
+//self-defense
+// extension (as an endpoint security client) blocks other programs from terminating/pausing LuLu
+#define PREF_SELF_DEFENSE @"selfDefense"
+
+//self-defense status
+typedef NS_ENUM(NSInteger, SelfDefenseStatus)
+{
+    //not enabled
+    SelfDefenseOff = 0,
+
+    //enabled, and protecting
+    SelfDefenseActive,
+
+    //needs full disk access (TCC)
+    SelfDefenseNeedsFullDiskAccess,
+
+    //OS doesn't support 'fail open' (macOS 27+)
+    SelfDefenseUnsupported,
+
+    //some other error (e.g. not entitled)
+    SelfDefenseError
+};
+
+//rules were (passively) created while no client was connected
+// not really a 'pref': set by the extension, cleared by the app once the user's been told
+#define PREF_AWAY_RULES @"awayRules"
+
 //rule duration buttons
 #define RULE_DURATION_BUTTON_ALWAYS 100
 #define RULE_DURATION_BUTTON_PROCESS 101
@@ -312,6 +348,9 @@ typedef NS_ENUM(NSInteger, EndpointType) {
 
 //seconds to keep the startup window floating above other apps
 #define STARTUP_WINDOW_FLOAT_DURATION 2
+
+//max time (seconds) to wait for the extension to (start &) answer XPC
+#define DAEMON_READY_TIMEOUT 20
 
 #define CMDLINE_FLAG_WELCOME @"-welcome"
 #define CMDLINE_FLAG_PREFS @"-prefs"
@@ -463,6 +502,23 @@ typedef NS_ENUM(NSInteger, EndpointType) {
 
 //updates
 typedef enum {Update_Error, Update_None, Update_NotSupported, Update_Available} UpdateStatus;
+
+//update channels
+// stable: products.json (updated once a release has been out a while), latest: GitHub's latest release
+typedef enum {Update_Channel_Stable, Update_Channel_Latest} UpdateChannel;
+
+//latest release (GitHub API)
+#define LATEST_RELEASE_URL @"https://api.github.com/repos/objective-see/LuLu/releases/latest"
+
+//releases page (GitHub)
+// used if a release's own page can't be determined
+#define LATEST_RELEASES_PAGE_URL @"https://github.com/objective-see/LuLu/releases"
+
+//latest release: tag (key)
+#define LATEST_RELEASE_TAG @"tag_name"
+
+//latest release: page (key)
+#define LATEST_RELEASE_PAGE @"html_url"
 
 //profiles directory
 #define PROFILE_DIRECTORY @"Profiles"

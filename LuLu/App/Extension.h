@@ -20,6 +20,9 @@ typedef void(^replyBlockType)(NSError*);
 //reply
 @property(nonatomic, copy)replyBlockType replyBlock;
 
+//(activation) request needs user approval
+@property(nonatomic)BOOL needsApproval;
+
 
 /* METHODS */
 
@@ -28,6 +31,9 @@ typedef void(^replyBlockType)(NSError*);
 
 //check if extension is running
 -(BOOL)isExtensionRunning;
+
+//deactivate, then (re)activate the extension
+-(NSError*)reactivate;
 
 //activate/deactive network extension
 -(BOOL)toggleNetworkExtension:(NSUInteger)action;

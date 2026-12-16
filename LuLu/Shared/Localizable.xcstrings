@@ -10,6 +10,12 @@
             "value" : " hat ein Signaturproblem"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " αντιμετωπίζει πρόβλημα υπογραφής"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -85,6 +91,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : " ist nicht signiert"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " δεν είναι υπογεγραμμένο"
           }
         },
         "es" : {
@@ -164,6 +176,12 @@
             "value" : " ist nicht gültig signiert"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " δεν έχει έγκυρη υπογραφή"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -239,6 +257,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : " ist gültig signiert"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " έχει έγκυρη υπογραφή"
           }
         },
         "es" : {
@@ -318,6 +342,12 @@
             "value" : " unbekannt"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " άγνωστο"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -386,83 +416,6 @@
         }
       }
     },
-    "...please copy it into /Applications and re-launch." : {
-      "comment" : "...please copy it into /Applications and re-launch.",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "…bitte kopieren Sie es in /Applications und starten Sie die Anwendung neu."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "…por favor, cópielo en /Applications y reinicie la aplicación."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "…veuillez le copier dans /Applications et relancer l'application."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "…si prega di copiarlo in /Applications e riavviare l'applicazione."
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "…/Applications에 복사한 후 다시 실행해 주세요."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "…proszę skopiować do /Applications i ponownie uruchomić aplikację."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "…por favor, copie para /Applications e reinicie o aplicativo."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "…lütfen /Applications klasörüne kopyalayın ve uygulamayı yeniden başlatın."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "…будь ласка, скопіюйте до /Applications та перезапустіть програму."
-          }
-        },
-        "ur" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "…براہ کرم اسے /Applications میں کاپی کریں اور ایپلیکیشن دوبارہ شروع کریں۔"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "…请将其复制到 /Applications 中并重新启动。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "…請將其複製到 /Applications 中並重新啟動。"
-          }
-        }
-      }
-    },
     "...this will fully remove LuLu from your Mac" : {
       "comment" : "...this will fully remove LuLu from your Mac",
       "localizations" : {
@@ -470,6 +423,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "...das wird LuLu vollständig von deinem Mac entfernen."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "…αυτό θα αφαιρέσει πλήρως το LuLu από το Mac σας"
           }
         },
         "es" : {
@@ -549,6 +508,12 @@
             "value" : "...das wird LuLu beenden, bis du dich das nächste Mal anmeldest."
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "…αυτό θα τερματίσει το LuLu μέχρι την επόμενη σύνδεσή σας."
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -624,6 +589,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "„%@“ stimmt mit einem vorhandenen Profilnamen überein."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Το «%@» ταιριάζει με υπάρχον όνομα προφίλ."
           }
         },
         "es" : {
@@ -703,6 +674,12 @@
             "value" : "„Default“ ist ein reservierter Profilname."
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Το «Default» είναι δεσμευμένο όνομα προφίλ."
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -780,6 +757,12 @@
             "value" : "› keine Zertifizierungsinstanz"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "› καμία αρχή υπογραφής"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -855,6 +838,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@ (pid: %2$@)"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ (PID: %2$@)"
           }
         },
         "en" : {
@@ -940,6 +929,12 @@
             "value" : "%1$@ (Unterzeichner: %2$@)"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ (υπογράφων: %2$@)"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -1023,6 +1018,12 @@
             "value" : "%@ (Unterzeichner: Apple Mac OS App Store)"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ (υπογράφων: Apple Mac OS App Store)"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1098,6 +1099,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ (Unterzeichner: Apple selbst)"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ (υπογράφων: Apple)"
           }
         },
         "es" : {
@@ -1177,6 +1184,12 @@
             "value" : "%@ (Unterzeichner: ungültig/unsigniert)"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ (υπογράφων: μη έγκυρο/ανυπόγραφο)"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1252,6 +1265,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ +Kindprozesse"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ +θυγατρικές"
           }
         },
         "es" : {
@@ -1331,6 +1350,12 @@
             "value" : "%@ existiert nicht!"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Το %@ δεν υπάρχει!"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1406,6 +1431,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ ist ein legitimer macOS-Prozess"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Το %@ είναι νόμιμη διεργασία macOS"
           }
         },
         "es" : {
@@ -1486,6 +1517,12 @@
             "value" : "%@ ist keine gültige (Port-)Nummer"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Το %@ δεν είναι έγκυρος αριθμός θύρας"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1563,6 +1600,12 @@
             "value" : "%@ ist kein gültiges CIDR (z. B. 192.168.1.0/24)"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Το %@ δεν είναι έγκυρο CIDR (π.χ. 192.168.1.0/24)"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1632,7 +1675,87 @@
       }
     },
     "%@ is not a valid port number (1-65535)" : {
-      "comment" : "%@ is not a valid port number (1-65535)"
+      "comment" : "%@ is not a valid port number (1-65535)",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ ist keine gültige Portnummer (1–65535)"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Το %@ δεν είναι έγκυρος αριθμός θύρας (1-65535)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ no es un número de puerto válido (1-65535)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ n’est pas un numéro de port valide (1-65535)"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ non è un numero di porta valido (1-65535)"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@은(는) 올바른 포트 번호가 아닙니다 (1-65535)"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ nie jest prawidłowym numerem portu (1-65535)"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ não é um número de porta válido (1-65535)"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ geçerli bir bağlantı noktası numarası değil (1-65535)"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ не є дійсним номером порту (1-65535)"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ درست پورٹ نمبر نہیں ہے (1-65535)"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ 不是有效的端口号 (1-65535)"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ 不是有效的連接埠號碼 (1-65535)"
+          }
+        }
+      }
     },
     "%@ is not a valid regular expression\r\ndetails: %@" : {
       "comment" : "%@ is not a valid regular expression\r\ndetails: %@",
@@ -1641,6 +1764,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@ ist kein gültiger regulärer Ausdruck\r\nDetails: %2$@"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Το %1$@ δεν είναι έγκυρη κανονική έκφραση\r\nλεπτομέρειες: %2$@"
           }
         },
         "en" : {
@@ -1718,7 +1847,87 @@
       }
     },
     "%@ no longer exists, so its rule cannot be edited. The rule can still be disabled or deleted." : {
-      "comment" : "%@ no longer exists, so its rule cannot be edited. The rule can still be disabled or deleted."
+      "comment" : "%@ no longer exists, so its rule cannot be edited. The rule can still be disabled or deleted.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ existiert nicht mehr, daher kann die Regel nicht bearbeitet werden. Sie kann aber weiterhin deaktiviert oder gelöscht werden."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Το %@ δεν υπάρχει πλέον, επομένως ο κανόνας του δεν μπορεί να επεξεργαστεί. Ο κανόνας μπορεί ακόμη να απενεργοποιηθεί ή να διαγραφεί."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ ya no existe, por lo que su regla no puede editarse. La regla aún puede desactivarse o eliminarse."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ n’existe plus, sa règle ne peut donc pas être modifiée. Elle peut toujours être désactivée ou supprimée."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ non esiste più, quindi la sua regola non può essere modificata. La regola può comunque essere disattivata o eliminata."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@이(가) 더 이상 존재하지 않아 규칙을 편집할 수 없습니다. 규칙은 여전히 비활성화하거나 삭제할 수 있습니다."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ już nie istnieje, więc nie można edytować jego reguły. Regułę nadal można wyłączyć lub usunąć."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ não existe mais, portanto sua regra não pode ser editada. A regra ainda pode ser desativada ou excluída."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ artık mevcut değil, bu yüzden kuralı düzenlenemiyor. Kural yine de devre dışı bırakılabilir veya silinebilir."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ більше не існує, тому його правило не можна змінити. Правило все ще можна вимкнути або видалити."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ اب موجود نہیں ہے، اس لیے اس کا قاعدہ ترمیم نہیں کیا جا سکتا۔ قاعدے کو اب بھی غیر فعال یا حذف کیا جا سکتا ہے۔"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ 已不存在，因此无法编辑其规则。该规则仍可被禁用或删除。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ 已不存在，因此無法編輯其規則。該規則仍可被停用或刪除。"
+          }
+        }
+      }
     },
     "%@ signed by 3rd-party/ad hoc" : {
       "comment" : "%@ signed by 3rd-party/ad hoc",
@@ -1727,6 +1936,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ von Drittanbieter/ad hoc signiert"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Το %@ είναι υπογεγραμμένο από τρίτο μέρος/ad hoc"
           }
         },
         "es" : {
@@ -1806,6 +2021,12 @@
             "value" : "%@ signiert von Apple selbst"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Το %@ είναι υπογεγραμμένο από την Apple"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1881,6 +2102,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ signiert vom Mac App Store"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Το %@ είναι υπογεγραμμένο από το Mac App Store"
           }
         },
         "es" : {
@@ -1960,6 +2187,12 @@
             "value" : "%@ signiert mit einer Apple Developer ID"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Το %@ είναι υπογεγραμμένο με Apple Developer ID"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2037,6 +2270,12 @@
             "value" : "%@ Signaturfehler: %#lx"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Σφάλμα υπογραφής %@: %#lx"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2112,6 +2351,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ diese Regel könnte die legitime Systemfunktionalität beeinträchtigen ...fortfahren?"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Η ενέργεια «%@» σε αυτόν τον κανόνα ενδέχεται να επηρεάσει τη σωστή λειτουργία του συστήματος …συνέχεια;"
           }
         },
         "es" : {
@@ -2192,6 +2437,12 @@
             "value" : "%@s Codesignierungsinformationen haben sich geändert."
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Οι πληροφορίες υπογραφής κώδικα του %@ έχουν αλλάξει"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2267,6 +2518,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "<unbekannt (%d)>"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "<άγνωστο (%d)>"
           }
         },
         "es" : {
@@ -2346,6 +2603,12 @@
             "value" : "2. Scrolle in den Systemeinstellungen zu der Stelle, an der „LuLu“ erwähnt wird und klicke auf „Erlauben“."
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2. Στις Ρυθμίσεις συστήματος, μετακινηθείτε στο σημείο όπου αναφέρεται το «LuLu» και κάντε κλικ στο «Να επιτρέπεται»"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2421,6 +2684,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "2. Schalte die LuLu-Erweiterung in den Systemeinstellungen ein."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2. Στις Ρυθμίσεις συστήματος, ενεργοποιήστε την επέκταση LuLu"
           }
         },
         "es" : {
@@ -2500,6 +2769,12 @@
             "value" : "eine neue Version (%@) ist verfügbar!"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "είναι διαθέσιμη μια νέα έκδοση (%@)!"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2572,6 +2847,12 @@
       "comment" : "Ad hoc",
       "localizations" : {
         "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ad hoc"
+          }
+        },
+        "el" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ad hoc"
@@ -2654,6 +2935,12 @@
             "value" : "Profil hinzufügen"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Προσθήκη προφίλ"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2729,6 +3016,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "In den letzten 24 Stunden hinzugefügt (nach Erstellungszeit sortiert)"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Προστέθηκαν τις τελευταίες 24 ώρες (ταξινόμηση κατά χρόνο δημιουργίας)"
           }
         },
         "es" : {
@@ -2808,6 +3101,12 @@
             "value" : "Passiv hinzugefügt (entweder wenn der „Passive Modus“ aktiviert ist oder kein Benutzer angemeldet war, als die Regel erstellt wurde)"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Προστέθηκαν παθητικά (είτε επειδή είναι ενεργή η «παθητική λειτουργία» είτε επειδή δεν ήταν συνδεδεμένος κανένας χρήστης όταν δημιουργήθηκε ο κανόνας)"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2883,6 +3182,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Profil hinzugefügt"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Προστέθηκε προφίλ"
           }
         },
         "es" : {
@@ -2962,6 +3267,12 @@
             "value" : "Alle Regeln"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Όλοι οι κανόνες"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3037,6 +3348,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Erlauben"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Να επιτρέπεται"
           }
         },
         "es" : {
@@ -3116,6 +3433,12 @@
             "value" : "Erlauben (pid: %@)"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Να επιτρέπεται (PID: %@)"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3191,6 +3514,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Erlauben (bis: %@)"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Να επιτρέπεται (έως: %@)"
           }
         },
         "es" : {
@@ -3270,6 +3599,12 @@
             "value" : "jede Adresse"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "οποιαδήποτε διεύθυνση"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3345,6 +3680,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "jeder Port"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "οποιαδήποτε θύρα"
           }
         },
         "es" : {
@@ -3424,6 +3765,12 @@
             "value" : "Jedes Programm"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Οποιοδήποτε πρόγραμμα"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3499,6 +3846,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Apple-Programme (automatisch zugelassen und hier hinzugefügt, wenn „Apple-Programme erlauben“ aktiviert ist)"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Προγράμματα Apple (επιτρέπονται αυτόματα και προστίθενται εδώ αν είναι ενεργή η επιλογή «Να επιτρέπονται προγράμματα της Apple»)"
           }
         },
         "es" : {
@@ -3578,6 +3931,12 @@
             "value" : "Blockieren"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Αποκλεισμός"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3653,6 +4012,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Blockieren (pid: %@)"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Αποκλεισμός (PID: %@)"
           }
         },
         "es" : {
@@ -3732,6 +4097,12 @@
             "value" : "Blockieren (bis: %@)"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Αποκλεισμός (έως: %@)"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3807,6 +4178,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Abbrechen"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ακύρωση"
           }
         },
         "es" : {
@@ -3886,6 +4263,12 @@
             "value" : "Regeln bereinigen, die auf gelöschte, abgelaufene oder beendete Elemente verweisen?"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Να γίνει εκκαθάριση κανόνων που αναφέρονται σε διαγραμμένα, ληγμένα ή τερματισμένα στοιχεία;"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3961,6 +4344,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%ld Regeln aufgeräumt"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Εκκαθαρίστηκαν %ld κανόνες"
           }
         },
         "es" : {
@@ -4040,6 +4429,12 @@
             "value" : "Löschung bestätigen"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Επιβεβαίωση διαγραφής"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4115,6 +4510,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fortfahren"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Συνέχεια"
           }
         },
         "es" : {
@@ -4194,6 +4595,12 @@
             "value" : "Aktuelles Profil ist nun: „%@“."
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Το τρέχον προφίλ είναι πλέον: «%@»."
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4269,6 +4676,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aktuelles Profil: %@"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Τρέχον προφίλ: %@"
           }
         },
         "es" : {
@@ -4348,6 +4761,12 @@
             "value" : "Aktuelles Profil: Default"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Τρέχον προφίλ: Προεπιλογή"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4423,6 +4842,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Default"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Προεπιλογή"
           }
         },
         "es" : {
@@ -4502,6 +4927,12 @@
             "value" : "Löschen"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Διαγραφή"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4577,6 +5008,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ löschen"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Διαγραφή %@"
           }
         },
         "es" : {
@@ -4656,6 +5093,12 @@
             "value" : "Alle Regeln für %@ löschen?"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Διαγραφή όλων των κανόνων για %@;"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4731,6 +5174,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Alle Regeln für dieses Element löschen?"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Διαγραφή όλων των κανόνων για αυτό το στοιχείο;"
           }
         },
         "es" : {
@@ -4810,6 +5259,12 @@
             "value" : "Profil „%@“ löschen?"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Διαγραφή προφίλ: «%@»;"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4885,6 +5340,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Regel löschen?"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Διαγραφή κανόνα;"
           }
         },
         "es" : {
@@ -4964,6 +5425,12 @@
             "value" : "Verzeichnisregeln gelten für alle Objekte innerhalb des Verzeichnisses"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Οι κανόνες καταλόγου εφαρμόζονται σε όλα τα στοιχεία μέσα στον κατάλογο"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5041,10 +5508,16 @@
             "value" : "Deaktivieren"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Απενεργοποίηση"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Desactivado"
+            "value" : "Desactivar"
           }
         },
         "fr" : {
@@ -5116,6 +5589,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ deaktivieren"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Απενεργοποίηση %@"
           }
         },
         "es" : {
@@ -5192,6 +5671,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pfad/Pfade anzeigen"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Εμφάνιση διαδρομών"
           }
         },
         "es" : {
@@ -5271,6 +5756,12 @@
             "value" : "%@ bearbeiten"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Επεξεργασία %@"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5348,10 +5839,16 @@
             "value" : "Aktivieren"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ενεργοποίηση"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Activado"
+            "value" : "Activar"
           }
         },
         "fr" : {
@@ -5423,6 +5920,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ aktivieren"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ενεργοποίηση %@"
           }
         },
         "es" : {
@@ -5502,6 +6005,12 @@
             "value" : "FEHLER: Aktivierung fehlgeschlagen"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ΣΦΑΛΜΑ: αποτυχία ενεργοποίησης"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5577,6 +6086,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "FEHLER: Geben Sie eine Dauer ungleich Null ein"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ΣΦΑΛΜΑ: Εισαγάγετε διάρκεια μεγαλύτερη από μηδέν"
           }
         },
         "es" : {
@@ -5656,6 +6171,12 @@
             "value" : "FEHLER: Aufräumen der Regeln fehlgeschlagen"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ΣΦΑΛΜΑ: Αποτυχία εκκαθάρισης κανόνων"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5731,6 +6252,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "FEHLER: Exportieren der Regeln fehlgeschlagen"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ΣΦΑΛΜΑ: Αποτυχία εξαγωγής κανόνων"
           }
         },
         "es" : {
@@ -5810,6 +6337,12 @@
             "value" : "FEHLER: Hashing von %@ fehlgeschlagen"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ΣΦΑΛΜΑ: Αποτυχία υπολογισμού hash για %@"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5885,6 +6418,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "FEHLER: Importieren der Regeln fehlgeschlagen"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ΣΦΑΛΜΑ: Αποτυχία εισαγωγής κανόνων"
           }
         },
         "es" : {
@@ -5964,6 +6503,12 @@
             "value" : "FEHLER: Unterstützer konnten nicht geladen werden"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ΣΦΑΛΜΑ: αποτυχία φόρτωσης υποστηρικτών"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6039,6 +6584,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "FEHLER: ungültiges CIDR"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ΣΦΑΛΜΑ: μη έγκυρο CIDR"
           }
         },
         "es" : {
@@ -6118,6 +6669,12 @@
             "value" : "FEHLER: Ungültiger Pfad"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ΣΦΑΛΜΑ: μη έγκυρη διαδρομή"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6193,6 +6750,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "FEHLER: Ungültiger Port"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ΣΦΑΛΜΑ: μη έγκυρη θύρα"
           }
         },
         "es" : {
@@ -6272,6 +6835,12 @@
             "value" : "FEHLER: Ungültiger regulärer Ausdruck"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ΣΦΑΛΜΑ: μη έγκυρη κανονική έκφραση"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6347,6 +6916,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fehler: Prüfen auf Updates fehlgeschlagen"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "σφάλμα: απέτυχε ο έλεγχος ενημέρωσης"
           }
         },
         "es" : {
@@ -6426,6 +7001,12 @@
             "value" : "Erweiterungen müssen manuell über die Systemeinstellungen (Allgemein > Anmeldeobjekte und Erweiterungen > Netzwerkerweiterungen) genehmigt werden."
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Οι επεκτάσεις πρέπει να εγκριθούν χειροκίνητα από τις Ρυθμίσεις συστήματος (Γενικά > Στοιχεία σύνδεσης & επεκτάσεις > Επεκτάσεις δικτύου)."
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6435,7 +7016,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Les extensions doivent être approuvées manuellement via les paramètres système (Général > Éléments de connexion et extensions > Extensions réseau)."
+            "value" : "Les extensions doivent être approuvées manuellement via les Réglages Système (Général > Ouverture et extensions > Extensions du réseau)."
           }
         },
         "it" : {
@@ -6501,6 +7082,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Netzwerkerweiterung konnte nicht aktiviert werden"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "απέτυχε η ενεργοποίηση της επέκτασης δικτύου"
           }
         },
         "es" : {
@@ -6580,6 +7167,12 @@
             "value" : "Netzwerkfilter konnte nicht aktiviert werden"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "απέτυχε η ενεργοποίηση του φίλτρου δικτύου"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6655,6 +7248,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Systemerweiterung konnte nicht aktiviert werden"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "απέτυχε η ενεργοποίηση της επέκτασης συστήματος"
           }
         },
         "es" : {
@@ -6734,6 +7333,12 @@
             "value" : "System-/Netzwerkerweiterung konnte nicht aktiviert werden"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "απέτυχε η ενεργοποίηση της επέκτασης συστήματος/δικτύου"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6809,6 +7414,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Verbindung zur LuLu-Erweiterung fehlgeschlagen"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Αποτυχία σύνδεσης με την επέκταση του LuLu"
           }
         },
         "es" : {
@@ -6888,6 +7499,12 @@
             "value" : "Vollständige URL: %@"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Πλήρες URL: %@"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6963,6 +7580,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Globale Regeln gelten für alle Pfade"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Οι καθολικοί κανόνες εφαρμόζονται σε όλες τις διαδρομές"
           }
         },
         "es" : {
@@ -7042,6 +7665,12 @@
             "value" : "%ld Regeln importiert"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Εισήχθησαν %ld κανόνες"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7117,6 +7746,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Die installierte Version (%@)\r\nist die neuste."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Η εγκατεστημένη έκδοση (%@)\r\nείναι η πιο πρόσφατη."
           }
         },
         "es" : {
@@ -7196,6 +7831,12 @@
             "value" : "Ungültiger Profilname"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Μη έγκυρο όνομα προφίλ"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7273,6 +7914,12 @@
             "value" : "IP-Adresse: %@"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Διεύθυνση IP: %@"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7348,6 +7995,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "verbindet sich mit %@"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "συνδέεται στο %@"
           }
         },
         "es" : {
@@ -7437,7 +8090,87 @@
       "shouldTranslate" : false
     },
     "LuLu could not communicate with its system extension. A reboot might fix this!" : {
-      "comment" : "LuLu could not communicate with its system extension. A reboot might fix this!"
+      "comment" : "LuLu could not communicate with its system extension. A reboot might fix this!",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LuLu konnte nicht mit seiner Systemerweiterung kommunizieren. Ein Neustart könnte das beheben!"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Το LuLu δεν μπόρεσε να επικοινωνήσει με την επέκταση συστήματος. Μια επανεκκίνηση του Mac ίσως διορθώσει το πρόβλημα!"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LuLu no pudo comunicarse con su extensión del sistema. ¡Reiniciar podría solucionarlo!"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LuLu n’a pas pu communiquer avec son extension système. Un redémarrage pourrait résoudre le problème !"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LuLu non è riuscito a comunicare con la sua estensione di sistema. Un riavvio potrebbe risolvere il problema!"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LuLu가 시스템 확장 프로그램과 통신할 수 없습니다. 재부팅하면 해결될 수 있습니다!"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LuLu nie mógł połączyć się ze swoim rozszerzeniem systemowym. Ponowne uruchomienie może to naprawić!"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O LuLu não conseguiu se comunicar com sua extensão de sistema. Reiniciar pode resolver isso!"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LuLu sistem uzantısıyla iletişim kuramadı. Yeniden başlatmak bunu düzeltebilir!"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LuLu не зміг зв’язатися зі своїм системним розширенням. Перезавантаження може допомогти!"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LuLu اپنی سسٹم ایکسٹینشن سے رابطہ نہیں کر سکا۔ ری بوٹ کرنے سے یہ ٹھیک ہو سکتا ہے!"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LuLu 无法与其系统扩展通信。重启可能会解决此问题！"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LuLu 無法與其系統延伸功能通訊。重新開機可能會解決此問題！"
+          }
+        }
+      }
     },
     "LuLu could not communicate with its system extension. A restart might fix this!" : {
       "comment" : "LuLu could not communicate with its system extension. A restart might fix this!",
@@ -7447,6 +8180,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "LuLu konnte nicht mit seiner Systemerweiterung kommunizieren. Ein Neustart könnte das Problem beheben!"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Το LuLu δεν μπόρεσε να επικοινωνήσει με την επέκταση συστήματος. Μια επανεκκίνηση ίσως διορθώσει το πρόβλημα!"
           }
         },
         "es" : {
@@ -7526,6 +8265,12 @@
             "value" : "LuLu muss aus /Applications heraus ausgeführt werden"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Το LuLu πρέπει να εκτελείται μέσα από τον φάκελο /Applications\r\n"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7601,6 +8346,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "LuLu: deaktiviert"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LuLu: απενεργοποιημένο"
           }
         },
         "es" : {
@@ -7680,6 +8431,12 @@
             "value" : "LuLu: aktiviert"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LuLu: ενεργοποιημένο"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7755,6 +8512,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "LuLus Netzwerkerweiterung läuft nicht"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Η επέκταση δικτύου του LuLu δεν εκτελείται"
           }
         },
         "es" : {
@@ -7834,6 +8597,12 @@
             "value" : "Die Aktualisierung der LuLu-Systemerweiterung wird nach dem Neustart des Mac abgeschlossen."
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Η ενημέρωση της επέκτασης συστήματος του LuLu θα ολοκληρωθεί μετά την επανεκκίνηση του Mac."
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7909,6 +8678,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Weitere Informationen"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Περισσότερες πληροφορίες"
           }
         },
         "es" : {
@@ -7988,6 +8763,12 @@
             "value" : "Neues Profil „%@“ gespeichert und aktiviert."
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Το νέο προφίλ «%@» αποθηκεύτηκε και ενεργοποιήθηκε."
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8063,6 +8844,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Weiter"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Επόμενο"
           }
         },
         "es" : {
@@ -8142,6 +8929,12 @@
             "value" : "keine"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "κανένα"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8217,6 +9010,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "nicht anwendbar"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "δεν εφαρμόζεται"
           }
         },
         "es" : {
@@ -8296,6 +9095,12 @@
             "value" : "Beachte:\n▪ Bestehende Verbindungen sind nicht betroffen.\n▪ Betriebssystemverkehr (der nicht über LuLu geleitet wird) wird nicht blockiert."
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Σημείωση:\r\n▪ Οι υπάρχουσες συνδέσεις δεν θα επηρεαστούν.\r\n▪ Η κίνηση του λειτουργικού συστήματος (που δεν δρομολογείται μέσω του LuLu) δεν θα αποκλειστεί."
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8368,6 +9173,12 @@
       "comment" : "Ok",
       "localizations" : {
         "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        },
+        "el" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "OK"
@@ -8450,6 +9261,12 @@
             "value" : "Ok"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8525,6 +9342,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Veraltete Version von LuLu installiert"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Είναι εγκατεστημένη παλιά έκδοση του LuLu"
           }
         },
         "es" : {
@@ -8604,6 +9427,12 @@
             "value" : "Nur benutzererstellte Regeln exportieren"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Εξαγωγή μόνο κανόνων που δημιουργήθηκαν από τον χρήστη"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8679,6 +9508,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Betriebssystemprogramme (für Systemfunktionaliät benötigt)"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Προγράμματα λειτουργικού συστήματος (απαραίτητα για τη λειτουργία του συστήματος)"
           }
         },
         "es" : {
@@ -8758,6 +9593,12 @@
             "value" : "Ausgehender Datenverkehr wird jetzt blockiert."
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Η εξερχόμενη κίνηση θα αποκλείεται πλέον."
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8834,6 +9675,12 @@
             "value" : "Pfad/Pfade für %@:"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Διαδρομές για %@:"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8908,6 +9755,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pfad/Pfade:"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Διαδρομές:"
           }
         },
         "es" : {
@@ -8987,6 +9840,12 @@
             "value" : "Vorinstallierte Drittanbieterprogramme (automatisch zugelassen und hier hinzugefügt, wenn „Bereits installierte Anwendungen erlauben“ aktiviert ist)"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Προεγκατεστημένα προγράμματα τρίτων (επιτρέπονται αυτόματα και προστίθενται εδώ αν είναι ενεργή η επιλογή «Να επιτρέπονται εγκατεστημένες εφαρμογές»)"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9062,6 +9921,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Prozessargumente: %@"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ορίσματα διεργασίας: %@"
           }
         },
         "es" : {
@@ -9141,6 +10006,12 @@
             "value" : "Prozesspfad: %@"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Διαδρομή διεργασίας: %@"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9216,6 +10087,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Profilname darf nicht leer sein"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Το όνομα προφίλ δεν μπορεί να είναι κενό"
           }
         },
         "es" : {
@@ -9295,6 +10172,12 @@
             "value" : "Profil gewechselt"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Έγινε εναλλαγή προφίλ"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9370,6 +10253,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Profil: %@"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Προφίλ: %@"
           }
         },
         "es" : {
@@ -9449,6 +10338,12 @@
             "value" : "Profil: Default"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Προφίλ: Προεπιλογή"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9524,6 +10419,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Programme in \"%@/\""
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Προγράμματα μέσα στο «%@/»"
           }
         },
         "es" : {
@@ -9603,6 +10504,12 @@
             "value" : "Beenden"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Τερματισμός"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9678,6 +10585,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "LuLu beenden?"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Τερματισμός LuLu;"
           }
         },
         "es" : {
@@ -9757,6 +10670,12 @@
             "value" : "Neustart erforderlich"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Απαιτείται επανεκκίνηση"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9832,6 +10751,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Reverse Domain: %@"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Αντίστροφος τομέας: %@"
           }
         },
         "es" : {
@@ -9911,6 +10836,12 @@
             "value" : "Regel"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Κανόνας"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9986,6 +10917,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Regeln"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Κανόνες"
           }
         },
         "es" : {
@@ -10065,6 +11002,12 @@
             "value" : "rules.json"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "rules.json"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10077,13 +11020,55 @@
             "value" : "rules.json"
           }
         },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "rules.json"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "rules.json"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "rules.json"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "rules.json"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "rules.json"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "rules.json"
+          }
+        },
         "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "rules.json"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "rules.json"
+          }
+        },
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "rules.json"
@@ -10099,6 +11084,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Prüfe das Log für (weitere) Details"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Δείτε το αρχείο καταγραφής για περισσότερες λεπτομέρειες"
           }
         },
         "es" : {
@@ -10178,6 +11169,12 @@
             "value" : "Dies muss zuerst deinstalliert werden.\r\nKlicke auf „Weitere Informationen“, um zu erfahren, wie du es deinstallieren kannst."
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Πρέπει να απεγκατασταθεί πριν συνεχίσετε. Κάντε κλικ στο «Περισσότερες πληροφορίες» για να μάθετε πώς να το απεγκαταστήσετε"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10255,6 +11252,12 @@
             "value" : "Zeitstempel: %@"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Χρονική σήμανση: %@"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10324,7 +11327,87 @@
       }
     },
     "Unable to Edit Rule" : {
-      "comment" : "Unable to Edit Rule"
+      "comment" : "Unable to Edit Rule",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Regel kann nicht bearbeitet werden"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Δεν είναι δυνατή η επεξεργασία του κανόνα"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se puede editar la regla"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossible de modifier la règle"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossibile modificare la regola"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "규칙을 편집할 수 없음"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie można edytować reguły"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não é possível editar a regra"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kural Düzenlenemiyor"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не вдалося змінити правило"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "قاعدہ ترمیم نہیں کیا جا سکتا"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法编辑规则"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無法編輯規則"
+          }
+        }
+      }
     },
     "Uninstall" : {
       "comment" : "Uninstall",
@@ -10333,6 +11416,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Deinstallieren"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Απεγκατάσταση"
           }
         },
         "es" : {
@@ -10412,6 +11501,12 @@
             "value" : "LuLu deinstallieren?"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Απεγκατάσταση LuLu;"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10487,6 +11582,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "unbekannt"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "άγνωστο"
           }
         },
         "es" : {
@@ -10566,6 +11667,12 @@
             "value" : "Update"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ενημέρωση"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10641,6 +11748,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Update verfügbar, wird jedoch auf macOS %ld.%ld nicht unterstützt."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Υπάρχει διαθέσιμη ενημέρωση, αλλά δεν υποστηρίζεται σε macOS %1$ld.%2$ld"
           }
         },
         "en" : {
@@ -10726,6 +11839,12 @@
             "value" : "Vom Benutzer festgelegte Programme (manuell hinzugefügt oder als Reaktion auf eine Mitteilung)"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Προγράμματα που καθορίστηκαν από τον χρήστη (προστέθηκαν χειροκίνητα ή ως απάντηση σε ειδοποίηση)"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10801,6 +11920,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Version: %@"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Έκδοση: %@"
           }
         },
         "es" : {
@@ -10880,6 +12005,12 @@
             "value" : "Warten auf Genehmigung der Netzwerkerweiterung"
           }
         },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Αναμονή έγκρισης επέκτασης δικτύου"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10944,6 +12075,4405 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "正在等待網路延伸功能被核准"
+          }
+        }
+      }
+    },
+    "Move it to /Applications and relaunch?" : {
+      "comment" : "Move it to /Applications and relaunch?",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nach /Programme verschieben und neu starten?"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Να μετακινηθεί στο /Applications και να επανεκκινηθεί;"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Moverlo a /Aplicaciones y volver a abrirlo?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le déplacer vers /Applications et le relancer ?"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spostarlo in /Applicazioni e riavviarlo?"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "/Applications로 이동하고 다시 실행할까요?"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przenieść do /Aplikacje i uruchomić ponownie?"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Movê-lo para /Aplicativos e reabrir?"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "/Uygulamalar'a taşıyıp yeniden başlatılsın mı?"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перемістити до /Програми та перезапустити?"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اسے /Applications میں منتقل کر کے دوبارہ چلائیں؟"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "移动到“/应用程序”并重新启动？"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "移動到「/應用程式」並重新啟動？"
+          }
+        }
+      }
+    },
+    "Move & Relaunch" : {
+      "comment" : "Move & Relaunch",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verschieben & neu starten"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Μετακίνηση & επανεκκίνηση"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mover y reabrir"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Déplacer et relancer"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sposta e riavvia"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이동 후 다시 실행"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przenieś i uruchom ponownie"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mover e reabrir"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Taşı ve Yeniden Başlat"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перемістити й перезапустити"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "منتقل کریں اور دوبارہ چلائیں"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "移动并重新启动"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "移動並重新啟動"
+          }
+        }
+      }
+    },
+    "ERROR: failed to move LuLu" : {
+      "comment" : "ERROR: failed to move LuLu",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FEHLER: LuLu konnte nicht verschoben werden"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ΣΦΑΛΜΑ: αποτυχία μετακίνησης του LuLu"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ERROR: no se pudo mover LuLu"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ERREUR : impossible de déplacer LuLu"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ERRORE: impossibile spostare LuLu"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "오류: LuLu를 이동하지 못했습니다"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BŁĄD: nie udało się przenieść LuLu"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ERRO: falha ao mover o LuLu"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HATA: LuLu taşınamadı"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ПОМИЛКА: не вдалося перемістити LuLu"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "خرابی: LuLu کو منتقل نہیں کیا جا سکا"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "错误：无法移动 LuLu"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "錯誤：無法移動 LuLu"
+          }
+        }
+      }
+    },
+    "ERROR: failed to relaunch LuLu" : {
+      "comment" : "ERROR: failed to relaunch LuLu",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FEHLER: LuLu konnte nicht neu gestartet werden"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ΣΦΑΛΜΑ: αποτυχία επανεκκίνησης του LuLu"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ERROR: no se pudo volver a abrir LuLu"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ERREUR : impossible de relancer LuLu"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ERRORE: impossibile riavviare LuLu"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "오류: LuLu를 다시 실행하지 못했습니다"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BŁĄD: nie udało się ponownie uruchomić LuLu"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ERRO: falha ao reabrir o LuLu"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HATA: LuLu yeniden başlatılamadı"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ПОМИЛКА: не вдалося перезапустити LuLu"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "خرابی: LuLu کو دوبارہ نہیں چلایا جا سکا"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "错误：无法重新启动 LuLu"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "錯誤：無法重新啟動 LuLu"
+          }
+        }
+      }
+    },
+    "Could not replace existing %@\r\n\r\n%@" : {
+      "comment" : "Could not replace existing %@\r\n\r\n%@",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vorhandenes %@ konnte nicht ersetzt werden\r\n\r\n%@"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Δεν ήταν δυνατή η αντικατάσταση του υπάρχοντος %@\r\n\r\n%@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo reemplazar %@ existente\r\n\r\n%@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossible de remplacer %@ existant\r\n\r\n%@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossibile sostituire %@ esistente\r\n\r\n%@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기존 %@을(를) 교체할 수 없습니다\r\n\r\n%@"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie można zastąpić istniejącego %@\r\n\r\n%@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível substituir %@ existente\r\n\r\n%@"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mevcut %@ değiştirilemedi\r\n\r\n%@"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не вдалося замінити наявний %@\r\n\r\n%@"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "موجودہ %@ کو تبدیل نہیں کیا جا سکا\r\n\r\n%@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法替换现有的 %@\r\n\r\n%@"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無法取代現有的 %@\r\n\r\n%@"
+          }
+        }
+      }
+    },
+    "Could not copy to %@\r\n\r\n%@" : {
+      "comment" : "Could not copy to %@\r\n\r\n%@",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Konnte nicht nach %@ kopieren\r\n\r\n%@"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Δεν ήταν δυνατή η αντιγραφή στο %@\r\n\r\n%@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo copiar a %@\r\n\r\n%@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossible de copier vers %@\r\n\r\n%@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossibile copiare in %@\r\n\r\n%@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@(으)로 복사할 수 없습니다\r\n\r\n%@"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie można skopiować do %@\r\n\r\n%@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível copiar para %@\r\n\r\n%@"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ konumuna kopyalanamadı\r\n\r\n%@"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не вдалося скопіювати до %@\r\n\r\n%@"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ پر کاپی نہیں کیا جا سکا\r\n\r\n%@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法复制到 %@\r\n\r\n%@"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無法複製到 %@\r\n\r\n%@"
+          }
+        }
+      }
+    },
+    "Could not launch %@\r\n\r\n%@" : {
+      "comment" : "Could not launch %@\r\n\r\n%@",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ konnte nicht gestartet werden\r\n\r\n%@"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Δεν ήταν δυνατή η εκκίνηση του %@\r\n\r\n%@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo abrir %@\r\n\r\n%@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossible de lancer %@\r\n\r\n%@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossibile avviare %@\r\n\r\n%@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@을(를) 실행할 수 없습니다\r\n\r\n%@"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie można uruchomić %@\r\n\r\n%@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível abrir %@\r\n\r\n%@"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ başlatılamadı\r\n\r\n%@"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не вдалося запустити %@\r\n\r\n%@"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ کو چلایا نہیں جا سکا\r\n\r\n%@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法启动 %@\r\n\r\n%@"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無法啟動 %@\r\n\r\n%@"
+          }
+        }
+      }
+    },
+    "All outgoing UDP traffic on port 53 will be allowed." : {
+      "comment" : "All outgoing UDP traffic on port 53 will be allowed.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sämtlicher ausgehender UDP-Verkehr auf Port 53 wird erlaubt."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Θα επιτρέπεται όλη η εξερχόμενη κίνηση UDP στη θύρα 53."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se permitirá todo el tráfico UDP saliente en el puerto 53."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tout le trafic UDP sortant sur le port 53 sera autorisé."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tutto il traffico UDP in uscita sulla porta 53 sarà consentito."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "포트 53의 모든 나가는 UDP 트래픽이 허용됩니다."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cały wychodzący ruch UDP na porcie 53 będzie dozwolony."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Todo o tráfego UDP de saída na porta 53 será permitido."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "53. kapıdaki tüm (UDP) giden trafiğine izin verilir."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Увесь вихідний UDP-трафік на порту 53 буде дозволено."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پورٹ 53 پر تمام باہر جانے والی UDP ٹریفک کی اجازت ہوگی۔"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "将允许端口 53 上的所有传出 UDP 流量。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "將允許連接埠 53 上的所有傳出 UDP 流量。"
+          }
+        }
+      }
+    },
+    "Allow Already Installed Programs" : {
+      "comment" : "Allow Already Installed Programs",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bereits installierte Programme erlauben"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Να επιτρέπονται ήδη εγκατεστημένα προγράμματα"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permitir programas ya instalados"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autoriser les programmes déjà installés"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Consenti programmi già installati"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이미 설치된 프로그램 허용"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zezwalaj na już zainstalowane programy"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permitir programas já instalados"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Şu anda kurulu programlara izin ver"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Дозволити вже встановлені програми"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پہلے سے انسٹال شدہ پروگراموں کی اجازت دیں"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "允许已安装的程序"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "允許已安裝的程式"
+          }
+        }
+      }
+    },
+    "Allow Apple Programs" : {
+      "comment" : "Allow Apple Programs",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple-Programme erlauben"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Να επιτρέπονται προγράμματα της Apple"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permitir Programas de Apple"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autoriser les programmes Apple"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Consenti programmi Apple"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple 프로그램 허용"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zezwalaj na programy Apple"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permitir programas Apple"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple programlarına izin ver"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Дозволити програми Apple"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ایپل پروگرامز کو اجازت دیں"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "允许 Apple 程序"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "允許 Apple 程式"
+          }
+        }
+      }
+    },
+    "Allow DNS Traffic" : {
+      "comment" : "Allow DNS Traffic",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DNS-Verbindungen erlauben"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Να επιτρέπεται η κίνηση DNS"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permitir Tráfico DNS"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autoriser le trafic DNS"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Consenti traffico DNS"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DNS 트래픽 허용"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zezwól na ruch DNS"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permitir tráfego de DNS"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DNS trafiğine izin ver"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Дозволити DNS трафік"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DNS ٹریفک کو اجازت دیں"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "允许 DNS 流量"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "允許 DNS 流量"
+          }
+        }
+      }
+    },
+    "Outgoing connections from Apple-signed programs will be allowed." : {
+      "comment" : "Outgoing connections from Apple-signed programs will be allowed.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ausgehende Verbindungen von Apple-signierten Programmen werden erlaubt."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Θα επιτρέπονται οι εξερχόμενες συνδέσεις από προγράμματα υπογεγραμμένα από την Apple."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se permitirán las conexiones salientes de los programas firmados por Apple."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les connexions sortantes des programmes signés par Apple seront autorisées."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le connessioni in uscita dai programmi firmati da Apple saranno consentite."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple이 서명한 프로그램의 나가는 연결이 허용됩니다."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Połączenia wychodzące z programów podpisanych przez Apple będą dozwolone."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conexões de saída de programas assinados pela Apple serão permitidas."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple tarafından imzalı programlardan giden trafiğe izin verilir."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вихідні з’єднання від програм, підписаних Apple, будуть дозволені."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple کے دستخط شدہ پروگراموں کے کنکشنز کی اجازت ہوگی۔"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "将允许 Apple 签名程序的传出连接。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "將允許 Apple 簽署程式的傳出連線。"
+          }
+        }
+      }
+    },
+    "Outgoing connections from currently installed 3rd-party programs will be allowed." : {
+      "comment" : "Outgoing connections from currently installed 3rd-party programs will be allowed.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ausgehende Verbindungen von bereits installierten Drittanbieter-Programmen werden erlaubt."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Θα επιτρέπονται οι εξερχόμενες συνδέσεις από ήδη εγκατεστημένα προγράμματα τρίτων."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se permitirán las conexiones salientes de los programas de terceros ya instalados."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les connexions sortantes des programmes tiers déjà installés seront autorisées."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le connessioni in uscita dai programmi di terze parti già installati saranno consentite."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "현재 설치된 타사 프로그램의 나가는 연결이 허용됩니다."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wychodzące połączenia z aktualnie zainstalowanych programów firm trzecich będą dozwolone."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conexões de saída de programas de terceiros já instalados serão permitidas."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Şu anda kurulu olan başka 3. kişilerin programlarından giden trafiğe izin verilir."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вихідні з’єднання від уже встановлених сторонніх програм будуть дозволені."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پہلے سے انسٹال شدہ تھرڈ پارٹی پروگراموں کے کنکشنز کی اجازت ہوگی۔"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "将允许当前已安装的第三方程序的传出连接。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "將允許目前已安裝的第三方程式的傳出連線。"
+          }
+        }
+      }
+    },
+    "Support LuLu?" : {
+      "comment" : "Support LuLu?",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LuLu unterstützen?"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Θέλετε να υποστηρίξετε το LuLu;"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Apoyas a LuLu?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Soutenir LuLu ?"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vuoi supportare LuLu?"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LuLu를 응원하시겠어요?"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wesprze\u0003ć LuLu?"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apoiar o LuLu?"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LuLu’yu desteklemek ister misiniz?"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Підтримати LuLu?"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "کیا آپ LuLu کی مدد کرنا چاہتے ہیں؟"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "支持LuLu吗？"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "支持 LuLu？"
+          }
+        }
+      }
+    },
+    "A few defaults to start with. All of these can be changed later, in LuLu's Settings." : {
+      "comment" : "A few defaults to start with. All of these can be changed later, in LuLu's Settings.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein paar Voreinstellungen für den Anfang. Alle lassen sich später in den LuLu-Einstellungen ändern."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Μερικές προεπιλογές για αρχή. Όλες μπορούν να αλλάξουν αργότερα, στις Ρυθμίσεις του LuLu."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unos ajustes iniciales para empezar. Todos pueden cambiarse más tarde en los Ajustes de LuLu."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quelques réglages par défaut pour commencer. Ils peuvent tous être modifiés plus tard dans les Réglages de LuLu."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alcune impostazioni predefinite per iniziare. Tutte possono essere modificate in seguito nelle Impostazioni di LuLu."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "시작을 위한 몇 가지 기본 설정입니다. 모두 나중에 LuLu 설정에서 변경할 수 있습니다."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kilka ustawień domyślnych na początek. Wszystkie można później zmienić w Ustawieniach LuLu."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alguns padrões para começar. Todos podem ser alterados depois, nos Ajustes do LuLu."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Başlangıç için birkaç varsayılan ayar. Hepsi daha sonra LuLu Ayarları'ndan değiştirilebilir."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Кілька початкових налаштувань. Усі їх можна змінити пізніше в Параметрах LuLu."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "شروع کرنے کے لیے چند طے شدہ ترتیبات۔ یہ سب بعد میں LuLu کی سیٹنگز میں تبدیل کی جا سکتی ہیں۔"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一些初始默认设置。所有这些都可以稍后在 LuLu 的设置中更改。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一些初始預設設定。所有這些都可以稍後在 LuLu 的設定中更改。"
+          }
+        }
+      }
+    },
+    "Alerts on new connections" : {
+      "comment" : "Alerts on new connections",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Warnungen bei neuen Verbindungen"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ειδοποιήσεις για νέες συνδέσεις"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alertas de conexiones nuevas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alertes pour les nouvelles connexions"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avvisi per le nuove connessioni"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "새 연결 알림"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alerty o nowych połączeniach"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alertas de novas conexões"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yeni bağlantılarda uyarı"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сповіщення про нові з’єднання"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نئے کنکشنز پر الرٹس"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新连接提醒"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新連線提醒"
+          }
+        }
+      }
+    },
+    "Allow or block by program, endpoint or domain; temporarily, or for good." : {
+      "comment" : "Allow or block by program, endpoint or domain; temporarily, or for good.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erlaube oder blockiere nach Programm, Endpunkt oder Domain – vorübergehend oder dauerhaft."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Επίτρεψε ή απόκλεισε ανά πρόγραμμα, τελικό σημείο ή domain· προσωρινά ή μόνιμα."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permite o bloquea por programa, destino o dominio; de forma temporal o permanente."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autorisez ou bloquez par programme, destination ou domaine ; temporairement ou définitivement."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Consenti o blocca per programma, endpoint o dominio; temporaneamente o per sempre."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "프로그램, 엔드포인트 또는 도메인별로 허용하거나 차단하세요. 일시적으로, 또는 영구적으로."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zezwalaj lub blokuj według programu, punktu końcowego lub domeny; tymczasowo lub na stałe."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permita ou bloqueie por programa, destino ou domínio; temporariamente ou para sempre."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Programa, uç noktaya veya alan adına göre izin ver ya da engelle; geçici veya kalıcı olarak."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Дозволяй або блокуй за програмою, кінцевою точкою чи доменом; тимчасово або назавжди."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پروگرام، اینڈ پوائنٹ یا ڈومین کے لحاظ سے اجازت دیں یا بلاک کریں؛ عارضی طور پر یا مستقل۔"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "按程序、端点或域名允许或阻止；临时或永久。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "按程式、端點或網域允許或封鎖；暫時或永久。"
+          }
+        }
+      }
+    },
+    "Approve “LuLu” under Network Extensions, then come back." : {
+      "comment" : "Approve “LuLu” under Network Extensions, then come back.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Genehmige „LuLu“ unter „Netzwerkerweiterungen“ und komm dann hierher zurück."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Έγκρινε το «LuLu» στις Επεκτάσεις δικτύου και μετά επέστρεψε εδώ."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aprueba «LuLu» en Extensiones de red y luego vuelve aquí."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Approuvez « LuLu » dans Extensions réseau, puis revenez ici."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Approva “LuLu” in Estensioni di rete, poi torna qui."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "네트워크 확장 프로그램에서 “LuLu”를 승인한 다음 다시 돌아오세요."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zatwierdź „LuLu” w Rozszerzeniach sieciowych, a następnie wróć tutaj."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aprove “LuLu” em Extensões de rede e depois volte aqui."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ağ Uzantıları altında “LuLu”yu onaylayın, sonra buraya geri dönün."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Схваліть «LuLu» в розділі «Мережеві розширення», а потім поверніться сюди."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نیٹ ورک ایکسٹینشنز میں “LuLu” کی منظوری دیں، پھر واپس آئیں۔"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在“网络扩展”中批准“LuLu”，然后返回这里。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在「網路延伸功能」中核准「LuLu」，然後返回這裡。"
+          }
+        }
+      }
+    },
+    "Block everything with one click, or switch between rule sets with profiles." : {
+      "comment" : "Block everything with one click, or switch between rule sets with profiles.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blockiere alles mit einem Klick oder wechsle mit Profilen zwischen Regelsätzen."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Απόκλεισε τα πάντα με ένα κλικ ή εναλλάξου ανάμεσα σε σύνολα κανόνων με προφίλ."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bloquea todo con un clic o cambia entre conjuntos de reglas con perfiles."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bloquez tout en un clic, ou passez d’un jeu de règles à l’autre grâce aux profils."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blocca tutto con un clic, oppure passa da un set di regole all’altro con i profili."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "클릭 한 번으로 모든 것을 차단하거나, 프로필로 규칙 세트를 전환하세요."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zablokuj wszystko jednym kliknięciem lub przełączaj zestawy reguł za pomocą profili."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bloqueie tudo com um clique ou alterne entre conjuntos de regras com perfis."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tek tıkla her şeyi engelleyin veya profillerle kural kümeleri arasında geçiş yapın."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Блокуй усе одним кліком або перемикайся між наборами правил за допомогою профілів."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ایک کلک سے سب کچھ بلاک کریں، یا پروفائلز کے ذریعے قواعد کے سیٹ بدلیں۔"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一键阻止所有连接，或通过配置文件在规则集之间切换。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一鍵封鎖所有連線，或透過設定檔在規則集之間切換。"
+          }
+        }
+      }
+    },
+    "Block mode & profiles" : {
+      "comment" : "Block mode & profiles",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blockiermodus & Profile"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Λειτουργία αποκλεισμού & προφίλ"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modo de bloqueo y perfiles"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mode blocage et profils"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modalità blocco e profili"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "차단 모드 및 프로필"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tryb blokowania i profile"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modo de bloqueio e perfis"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Engelleme modu ve profiller"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Режим блокування та профілі"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بلاک موڈ اور پروفائلز"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "阻止模式和配置文件"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "封鎖模式與設定檔"
+          }
+        }
+      }
+    },
+    "Checking" : {
+      "comment" : "Checking",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wird geprüft"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Έλεγχος"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comprobando"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vérification"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verifica in corso"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "확인 중"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sprawdzanie"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verificando"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Denetleniyor"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перевірка"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جانچ ہو رہی ہے"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在检查"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在檢查"
+          }
+        }
+      }
+    },
+    "Configure" : {
+      "comment" : "Configure",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Konfigurieren"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Διαμόρφωση"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Configurar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Configurer"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Configura"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "구성"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Konfiguracja"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Configurar"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yapılandır"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Налаштування"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ترتیب دیں"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "配置"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "設定"
+          }
+        }
+      }
+    },
+    "Content Filter" : {
+      "comment" : "Content Filter",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inhaltsfilter"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Φίλτρο περιεχομένου"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filtro de contenido"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filtre de contenu"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filtro contenuti"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "콘텐츠 필터"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filtr treści"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filtro de conteúdo"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İçerik Filtresi"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Фільтр вмісту"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مواد فلٹر"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "内容过滤器"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "內容過濾器"
+          }
+        }
+      }
+    },
+    "Done" : {
+      "comment" : "Done",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fertig"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Τέλος"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Listo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terminé"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fine"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "완료"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gotowe"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Concluído"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bitti"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Готово"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مکمل"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "完成"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "完成"
+          }
+        }
+      }
+    },
+    "Granted" : {
+      "comment" : "Granted",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erteilt"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Εγκρίθηκε"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Concedido"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Accordé"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Concesso"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "허용됨"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przyznano"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Concedido"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verildi"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Надано"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "منظور شدہ"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已授予"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已授予"
+          }
+        }
+      }
+    },
+    "Lets LuLu allow or block each connection. Click 'Allow' when macOS asks." : {
+      "comment" : "Lets LuLu allow or block each connection. Click 'Allow' when macOS asks.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ermöglicht LuLu, jede Verbindung zu erlauben oder zu blockieren. Klicke auf „Erlauben“, wenn macOS fragt."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Επιτρέπει στο LuLu να επιτρέπει ή να αποκλείει κάθε σύνδεση. Κάνε κλικ στο «Να επιτραπεί» όταν ρωτήσει το macOS."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permite a LuLu permitir o bloquear cada conexión. Haz clic en «Permitir» cuando macOS lo pida."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permet à LuLu d’autoriser ou de bloquer chaque connexion. Cliquez sur « Autoriser » lorsque macOS le demande."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permette a LuLu di consentire o bloccare ogni connessione. Fai clic su “Consenti” quando macOS lo chiede."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LuLu가 각 연결을 허용하거나 차단할 수 있게 합니다. macOS가 물으면 ‘허용’을 클릭하세요."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pozwala LuLu zezwalać na każde połączenie lub je blokować. Kliknij „Zezwól”, gdy macOS zapyta."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permite que o LuLu autorize ou bloqueie cada conexão. Clique em “Permitir” quando o macOS perguntar."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LuLu'nun her bağlantıya izin vermesini veya engellemesini sağlar. macOS sorduğunda “İzin Ver”e tıklayın."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Дозволяє LuLu дозволяти або блокувати кожне з’єднання. Натисніть «Дозволити», коли macOS запитає."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LuLu کو ہر کنکشن کی اجازت دینے یا بلاک کرنے دیتا ہے۔ جب macOS پوچھے تو 'اجازت دیں' پر کلک کریں۔"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "让 LuLu 允许或阻止每个连接。当 macOS 询问时，请点击“允许”。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "讓 LuLu 允許或封鎖每個連線。當 macOS 詢問時，請按一下「允許」。"
+          }
+        }
+      }
+    },
+    "LuLu is free, open-source, and written by a single (Mac-loving) coder!\nPlease consider supporting Objective-See." : {
+      "comment" : "LuLu is free, open-source, and written by a single (Mac-loving) coder!\nPlease consider supporting Objective-See.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LuLu ist kostenlos, Open Source und wird von einem einzigen (Mac-begeisterten) Entwickler geschrieben!\nBitte erwäge, Objective-See zu unterstützen."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Το LuLu είναι δωρεάν, ανοικτού κώδικα και γραμμένο από έναν και μόνο (λάτρη του Mac) προγραμματιστή!\nΣκέψου να υποστηρίξεις το Objective-See."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LuLu es gratuito, de código abierto y está escrito por un solo programador (amante del Mac).\nPor favor, considera apoyar a Objective-See."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LuLu est gratuit, open source et écrit par un seul développeur (fan de Mac) !\nPensez à soutenir Objective-See."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LuLu è gratuito, open source e scritto da un unico sviluppatore (amante del Mac)!\nConsidera di sostenere Objective-See."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LuLu는 무료 오픈 소스이며, (Mac을 사랑하는) 개발자 한 명이 만들고 있습니다!\nObjective-See 후원을 고려해 주세요."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LuLu jest darmowy, open source i tworzony przez jednego (kochającego Maca) programistę!\nRozważ wsparcie Objective-See."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O LuLu é gratuito, de código aberto e escrito por um único programador (apaixonado por Mac)!\nConsidere apoiar a Objective-See."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LuLu ücretsizdir, açık kaynaklıdır ve tek bir (Mac tutkunu) geliştirici tarafından yazılmıştır!\nLütfen Objective-See'yi desteklemeyi düşünün."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LuLu безкоштовний, з відкритим кодом і написаний одним-єдиним (закоханим у Mac) розробником!\nБудь ласка, подумайте про підтримку Objective-See."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LuLu مفت، اوپن سورس ہے اور اسے ایک (Mac سے محبت کرنے والے) ڈویلپر نے لکھا ہے!\nبراہِ کرم Objective-See کی معاونت پر غور کریں۔"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LuLu 是免费、开源的，由一位（热爱 Mac 的）开发者独自编写！\n请考虑支持 Objective-See。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LuLu 是免費、開源的，由一位（熱愛 Mac 的）開發者獨自編寫！\n請考慮支持 Objective-See。"
+          }
+        }
+      }
+    },
+    "LuLu needs its network extension approved, and permission to filter content. macOS will prompt you for both." : {
+      "comment" : "LuLu needs its network extension approved, and permission to filter content. macOS will prompt you for both.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LuLu benötigt die Genehmigung seiner Netzwerkerweiterung sowie die Berechtigung, Inhalte zu filtern. macOS wird dich nach beidem fragen."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Το LuLu χρειάζεται έγκριση της επέκτασης δικτύου του και άδεια για φιλτράρισμα περιεχομένου. Το macOS θα σε ρωτήσει και για τα δύο."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LuLu necesita que se apruebe su extensión de red y permiso para filtrar contenido. macOS te pedirá ambas cosas."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LuLu a besoin que son extension réseau soit approuvée, ainsi que de l’autorisation de filtrer le contenu. macOS vous demandera les deux."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LuLu ha bisogno dell’approvazione della sua estensione di rete e del permesso di filtrare i contenuti. macOS ti chiederà entrambi."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LuLu는 네트워크 확장 프로그램 승인과 콘텐츠 필터링 권한이 필요합니다. macOS가 두 가지 모두를 요청할 것입니다."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LuLu wymaga zatwierdzenia swojego rozszerzenia sieciowego oraz uprawnienia do filtrowania treści. macOS poprosi o oba."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O LuLu precisa que sua extensão de rede seja aprovada e de permissão para filtrar conteúdo. O macOS solicitará ambos."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LuLu'nun ağ uzantısının onaylanması ve içerik filtreleme izni gerekir. macOS her ikisini de soracaktır."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LuLu потребує схвалення свого мережевого розширення та дозволу на фільтрування вмісту. macOS запитає про обидва."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LuLu کو اپنی نیٹ ورک ایکسٹینشن کی منظوری اور مواد فلٹر کرنے کی اجازت درکار ہے۔ macOS آپ سے دونوں کے لیے پوچھے گا۔"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LuLu 需要其网络扩展获得批准，以及过滤内容的权限。macOS 会就这两项向你发出提示。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LuLu 需要其網路延伸功能獲得核准，以及過濾內容的權限。macOS 會就這兩項向你發出提示。"
+          }
+        }
+      }
+    },
+    "Mahalo to the Friends of Objective-See, who make this possible" : {
+      "comment" : "Mahalo to the Friends of Objective-See, who make this possible",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mahalo an die Freunde von Objective-See, die das möglich machen"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mahalo στους Φίλους του Objective-See, που το κάνουν εφικτό"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mahalo a los Amigos de Objective-See, que hacen esto posible"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mahalo aux Amis d’Objective-See, qui rendent cela possible"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mahalo agli Amici di Objective-See, che rendono tutto questo possibile"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 모든 것을 가능하게 해주는 Objective-See의 친구들에게 Mahalo"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mahalo dla Przyjaciół Objective-See, dzięki którym jest to możliwe"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mahalo aos Amigos da Objective-See, que tornam isso possível"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bunu mümkün kılan Objective-See Dostlarına Mahalo"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mahalo Друзям Objective-See, завдяки яким це можливо"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Objective-See کے دوستوں کا Mahalo، جو یہ ممکن بناتے ہیں"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mahalo，感谢让这一切成为可能的 Objective-See 之友"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mahalo，感謝讓這一切成為可能的 Objective-See 之友"
+          }
+        }
+      }
+    },
+    "Monitors outgoing connections, via Apple's Network Extension framework." : {
+      "comment" : "Monitors outgoing connections, via Apple's Network Extension framework.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Überwacht ausgehende Verbindungen über Apples Network-Extension-Framework."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Παρακολουθεί τις εξερχόμενες συνδέσεις μέσω του Network Extension framework της Apple."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supervisa las conexiones salientes mediante el framework Network Extension de Apple."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Surveille les connexions sortantes via le framework Network Extension d’Apple."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Monitora le connessioni in uscita tramite il framework Network Extension di Apple."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple의 Network Extension 프레임워크를 통해 나가는 연결을 모니터링합니다."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Monitoruje połączenia wychodzące za pomocą frameworka Network Extension firmy Apple."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Monitora as conexões de saída por meio do framework Network Extension da Apple."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple'ın Network Extension çerçevesi aracılığıyla giden bağlantıları izler."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Відстежує вихідні з’єднання через фреймворк Network Extension від Apple."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple کے Network Extension فریم ورک کے ذریعے باہر جانے والے کنکشنز کی نگرانی کرتا ہے۔"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "通过 Apple 的 Network Extension 框架监控传出连接。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "透過 Apple 的 Network Extension 框架監控對外連線。"
+          }
+        }
+      }
+    },
+    "Needs approval" : {
+      "comment" : "Needs approval",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Genehmigung erforderlich"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Απαιτείται έγκριση"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Requiere aprobación"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Approbation requise"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Richiede approvazione"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "승인 필요"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wymaga zatwierdzenia"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Requer aprovação"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Onay gerekiyor"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Потрібне схвалення"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "منظوری درکار ہے"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "需要批准"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "需要核准"
+          }
+        }
+      }
+    },
+    "Network Extension" : {
+      "comment" : "Network Extension",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Netzwerkerweiterung"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Επέκταση δικτύου"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Extensión de red"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Extension réseau"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estensione di rete"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "네트워크 확장 프로그램"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rozszerzenie sieciowe"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Extensão de rede"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ağ Uzantısı"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Мережеве розширення"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نیٹ ورک ایکسٹینشن"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "网络扩展"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "網路延伸功能"
+          }
+        }
+      }
+    },
+    "Not granted" : {
+      "comment" : "Not granted",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht erteilt"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Δεν εγκρίθηκε"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No concedido"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non accordé"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non concesso"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "허용되지 않음"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie przyznano"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não concedido"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verilmedi"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не надано"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "منظور نہیں ہوا"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未授予"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未授予"
+          }
+        }
+      }
+    },
+    "Open System Settings…" : {
+      "comment" : "Open System Settings…",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Systemeinstellungen öffnen …"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Άνοιγμα Ρυθμίσεων συστήματος…"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir Ajustes del Sistema…"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvrir les Réglages Système…"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apri Impostazioni di Sistema…"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "시스템 설정 열기…"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otwórz Ustawienia systemowe…"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir Ajustes do Sistema…"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sistem Ayarları'nı Aç…"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Відкрити Системні параметри…"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سسٹم سیٹنگز کھولیں…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打开系统设置…"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打開系統設定…"
+          }
+        }
+      }
+    },
+    "Permissions" : {
+      "comment" : "Permissions",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Berechtigungen"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Δικαιώματα"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permisos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autorisations"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permessi"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "권한"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uprawnienia"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permissões"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İzinler"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Дозволи"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اجازتیں"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "权限"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "權限"
+          }
+        }
+      }
+    },
+    "Retry" : {
+      "comment" : "Retry",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erneut versuchen"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Επανάληψη"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reintentar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réessayer"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Riprova"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "다시 시도"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ponów"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tentar novamente"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yeniden Dene"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Повторити"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "دوبارہ کوشش کریں"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重试"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重試"
+          }
+        }
+      }
+    },
+    "Rules you control" : {
+      "comment" : "Rules you control",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Regeln, die du kontrollierst"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Κανόνες που ελέγχεις εσύ"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reglas que tú controlas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Des règles que vous contrôlez"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Regole che controlli tu"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "직접 관리하는 규칙"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reguły pod Twoją kontrolą"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Regras que você controla"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kontrol sizde olan kurallar"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Правила, які контролюєш ти"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "قواعد جو آپ کے کنٹرول میں ہیں"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "由你掌控的规则"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "由你掌控的規則"
+          }
+        }
+      }
+    },
+    "Support Us" : {
+      "comment" : "Support Us",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unterstütze uns"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Υποστήριξέ μας"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apóyanos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Soutenez-nous"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sostienici"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "후원하기"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wesprzyj nas"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apoie-nos"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bize Destek Olun"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Підтримати нас"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ہماری معاونت کریں"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "支持我们"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "支持我們"
+          }
+        }
+      }
+    },
+    "The content filter wasn't enabled." : {
+      "comment" : "The content filter wasn't enabled.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Inhaltsfilter wurde nicht aktiviert."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Το φίλτρο περιεχομένου δεν ενεργοποιήθηκε."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El filtro de contenido no se activó."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le filtre de contenu n’a pas été activé."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il filtro contenuti non è stato attivato."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "콘텐츠 필터가 활성화되지 않았습니다."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filtr treści nie został włączony."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O filtro de conteúdo não foi ativado."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İçerik filtresi etkinleştirilmedi."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Фільтр вмісту не було ввімкнено."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مواد فلٹر فعال نہیں ہوا۔"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "内容过滤器未启用。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "內容過濾器未啟用。"
+          }
+        }
+      }
+    },
+    "The free, open-source firewall for macOS." : {
+      "comment" : "The free, open-source firewall for macOS.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die kostenlose Open-Source-Firewall für macOS."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Το δωρεάν, ανοικτού κώδικα firewall για macOS."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El cortafuegos gratuito y de código abierto para macOS."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le pare-feu gratuit et open source pour macOS."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il firewall gratuito e open source per macOS."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS를 위한 무료 오픈 소스 방화벽."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Darmowa zapora open source dla macOS."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O firewall gratuito e de código aberto para macOS."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS için ücretsiz, açık kaynaklı güvenlik duvarı."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Безкоштовний брандмауер з відкритим кодом для macOS."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS کے لیے مفت، اوپن سورس فائر وال۔"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "适用于 macOS 的免费开源防火墙。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "適用於 macOS 的免費開源防火牆。"
+          }
+        }
+      }
+    },
+    "Waiting" : {
+      "comment" : "Waiting",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wartet"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Αναμονή"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En espera"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En attente"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In attesa"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "대기 중"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oczekiwanie"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aguardando"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bekliyor"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Очікування"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "انتظار میں"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "等待中"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "等待中"
+          }
+        }
+      }
+    },
+    "When a program first tries to connect out, LuLu asks you to allow or block it." : {
+      "comment" : "When a program first tries to connect out, LuLu asks you to allow or block it.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wenn ein Programm zum ersten Mal eine Verbindung nach außen aufbaut, fragt LuLu, ob du sie erlauben oder blockieren willst."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Όταν ένα πρόγραμμα προσπαθήσει για πρώτη φορά να συνδεθεί, το LuLu σε ρωτά αν θα το επιτρέψεις ή θα το αποκλείσεις."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cuando un programa intenta conectarse por primera vez, LuLu te pregunta si permitirlo o bloquearlo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lorsqu’un programme tente pour la première fois de se connecter, LuLu vous demande de l’autoriser ou de le bloquer."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quando un programma tenta per la prima volta di connettersi, LuLu ti chiede se consentirlo o bloccarlo."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "프로그램이 처음 외부 연결을 시도하면 LuLu가 허용할지 차단할지 물어봅니다."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gdy program po raz pierwszy próbuje nawiązać połączenie, LuLu pyta, czy je zezwolić, czy zablokować."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quando um programa tenta se conectar pela primeira vez, o LuLu pergunta se deseja permitir ou bloquear."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bir program ilk kez dışarı bağlanmaya çalıştığında LuLu izin vermenizi veya engellemenizi ister."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Коли програма вперше намагається встановити з’єднання, LuLu запитує, дозволити її чи заблокувати."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جب کوئی پروگرام پہلی بار باہر کنکشن کی کوشش کرتا ہے، LuLu آپ سے اجازت دینے یا بلاک کرنے کا پوچھتا ہے۔"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "当程序首次尝试向外连接时，LuLu 会询问你允许还是阻止。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "當程式首次嘗試對外連線時，LuLu 會詢問你允許還是封鎖。"
+          }
+        }
+      }
+    },
+    "Rules Were Created While LuLu Wasn't Running" : {
+      "comment" : "Rules Were Created While LuLu Wasn't Running",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Regeln wurden erstellt, während LuLu nicht lief"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Δημιουργήθηκαν κανόνες ενώ το LuLu δεν εκτελούνταν"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se crearon reglas mientras LuLu no estaba en ejecución"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Des règles ont été créées pendant que LuLu n'était pas en cours d'exécution"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sono state create regole mentre LuLu non era in esecuzione"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LuLu가 실행 중이 아닐 때 규칙이 생성되었습니다"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Utworzono reguły, gdy LuLu nie był uruchomiony"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Regras foram criadas enquanto o LuLu não estava em execução"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LuLu çalışmıyorken kurallar oluşturuldu"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Правила було створено, поки LuLu не працював"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LuLu کے نہ چلنے کے دوران قواعد بنائے گئے"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LuLu 未运行时创建了规则"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LuLu 未執行時建立了規則"
+          }
+        }
+      }
+    },
+    "Programs made connections while LuLu wasn't running (or no user was logged in).\r\nThese were allowed, and rules were created for you to review." : {
+      "comment" : "Programs made connections while LuLu wasn't running (or no user was logged in).\r\nThese were allowed, and rules were created for you to review.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Programme haben Verbindungen hergestellt, während LuLu nicht lief (oder kein Benutzer angemeldet war).\r\nDiese wurden erlaubt, und es wurden Regeln erstellt, die du überprüfen kannst."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Προγράμματα πραγματοποίησαν συνδέσεις ενώ το LuLu δεν εκτελούνταν (ή δεν ήταν συνδεδεμένος κανένας χρήστης).\r\nΑυτές επιτράπηκαν και δημιουργήθηκαν κανόνες για να τους ελέγξετε."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Algunos programas realizaron conexiones mientras LuLu no estaba en ejecución (o no había ningún usuario conectado).\r\nSe permitieron y se crearon reglas para que las revises."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Des programmes ont établi des connexions pendant que LuLu n'était pas en cours d'exécution (ou qu'aucun utilisateur n'était connecté).\r\nElles ont été autorisées, et des règles ont été créées pour vérification."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alcuni programmi hanno effettuato connessioni mentre LuLu non era in esecuzione (o nessun utente era connesso).\r\nSono state consentite e sono state create regole da rivedere."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LuLu가 실행 중이 아니거나 로그인한 사용자가 없을 때 프로그램이 연결을 시도했습니다.\r\n해당 연결은 허용되었으며, 검토할 수 있도록 규칙이 생성되었습니다."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Programy nawiązały połączenia, gdy LuLu nie był uruchomiony (lub żaden użytkownik nie był zalogowany).\r\nZostały one dozwolone i utworzono reguły do przejrzenia."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Programas fizeram conexões enquanto o LuLu não estava em execução (ou nenhum usuário estava conectado).\r\nElas foram permitidas, e regras foram criadas para você revisar."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LuLu çalışmıyorken (veya hiçbir kullanıcı oturum açmamışken) programlar bağlantı kurdu.\r\nBunlara izin verildi ve incelemeniz için kurallar oluşturuldu."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Програми встановлювали з'єднання, поки LuLu не працював (або жоден користувач не ввійшов у систему).\r\nЇх було дозволено, і створено правила, які ви можете переглянути."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LuLu کے نہ چلنے کے دوران (یا جب کوئی صارف لاگ اِن نہیں تھا) پروگراموں نے کنکشن بنائے۔\r\nان کی اجازت دے دی گئی، اور آپ کے جائزے کے لیے قواعد بنائے گئے۔"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在 LuLu 未运行（或没有用户登录）时，有程序建立了连接。\r\n这些连接已被允许，并已创建规则供您检查。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在 LuLu 未執行（或沒有使用者登入）時，有程式建立了連線。\r\n這些連線已被允許，並已建立規則供您檢查。"
+          }
+        }
+      }
+    },
+    "Show Rules" : {
+      "comment" : "Show Rules",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Regeln anzeigen"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Εμφάνιση κανόνων"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrar reglas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afficher les règles"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostra regole"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "규칙 보기"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pokaż reguły"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrar regras"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kuralları Göster"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показати правила"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "قواعد دکھائیں"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "显示规则"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "顯示規則"
+          }
+        }
+      }
+    },
+    "Security" : {
+      "comment" : "Security",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sicherheit"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ασφάλεια"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seguridad"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sécurité"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sicurezza"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "보안"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bezpieczeństwo"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Segurança"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Güvenlik"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Безпека"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سیکیورٹی"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "安全"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "安全性"
+          }
+        }
+      }
+    },
+    "Self-Defense" : {
+      "comment" : "Self-Defense",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selbstschutz"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Αυτοπροστασία"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autodefensa"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autodéfense"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autodifesa"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "자체 보호"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Samoobrona"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autodefesa"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öz Savunma"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Самозахист"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "خود حفاظتی"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自我保护"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自我保護"
+          }
+        }
+      }
+    },
+    "Prevent other programs from terminating or pausing LuLu.\nRequires macOS 27 (or newer), and Full Disk Access for LuLu's extension." : {
+      "comment" : "Prevent other programs from terminating or pausing LuLu.\nRequires macOS 27 (or newer), and Full Disk Access for LuLu's extension.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verhindert, dass andere Programme LuLu beenden oder anhalten.\nErfordert macOS 27 (oder neuer) und Festplattenvollzugriff für die LuLu-Erweiterung."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Εμποδίζει άλλα προγράμματα να τερματίσουν ή να παύσουν το LuLu.\nΑπαιτεί macOS 27 (ή νεότερο) και Πλήρη πρόσβαση στον δίσκο για την επέκταση του LuLu."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impide que otros programas cierren o pausen LuLu.\nRequiere macOS 27 (o posterior) y Acceso total al disco para la extensión de LuLu."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Empêche d’autres programmes de fermer ou de suspendre LuLu.\nNécessite macOS 27 (ou ultérieur) et l’accès complet au disque pour l’extension de LuLu."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impedisce ad altri programmi di chiudere o sospendere LuLu.\nRichiede macOS 27 (o successivo) e Accesso completo al disco per l’estensione di LuLu."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "다른 프로그램이 LuLu를 종료하거나 일시 정지하지 못하게 합니다.\nmacOS 27 이상 및 LuLu 확장 프로그램의 전체 디스크 접근 권한이 필요합니다."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uniemożliwia innym programom zamykanie lub wstrzymywanie LuLu.\nWymaga macOS 27 (lub nowszego) oraz pełnego dostępu do dysku dla rozszerzenia LuLu."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impede que outros programas encerrem ou pausem o LuLu.\nRequer macOS 27 (ou posterior) e Acesso Total ao Disco para a extensão do LuLu."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diğer programların LuLu'yu sonlandırmasını veya duraklatmasını engeller.\nmacOS 27 (veya daha yenisi) ve LuLu uzantısı için Tam Disk Erişimi gerektirir."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не дає іншим програмам завершувати або призупиняти LuLu.\nПотрібні macOS 27 (або новіша) і повний доступ до диска для розширення LuLu."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "دوسرے پروگراموں کو LuLu کو بند یا موقوف کرنے سے روکتا ہے۔\nmacOS 27 (یا جدید تر) اور LuLu کی ایکسٹینشن کے لیے Full Disk Access درکار ہے۔"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "防止其他程序终止或暂停 LuLu。\n需要 macOS 27（或更高版本），并为 LuLu 的扩展授予完全磁盘访问权限。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "防止其他程式終止或暫停 LuLu。\n需要 macOS 27（或以上版本），並為 LuLu 的延伸功能授予「完全取用磁碟」權限。"
+          }
+        }
+      }
+    },
+    "Full Disk Access Required" : {
+      "comment" : "Full Disk Access Required",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Festplattenvollzugriff erforderlich"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Απαιτείται Πλήρης πρόσβαση στον δίσκο"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se requiere Acceso total al disco"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Accès complet au disque requis"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Accesso completo al disco richiesto"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "전체 디스크 접근 권한 필요"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wymagany pełny dostęp do dysku"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Acesso Total ao Disco necessário"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tam Disk Erişimi Gerekli"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Потрібен повний доступ до диска"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Full Disk Access درکار ہے"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "需要完全磁盘访问权限"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "需要「完全取用磁碟」權限"
+          }
+        }
+      }
+    },
+    "In System Settings, enable “LuLu” under Full Disk Access." : {
+      "comment" : "In System Settings, enable “LuLu” under Full Disk Access.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktiviere „LuLu“ in den Systemeinstellungen unter „Festplattenvollzugriff“."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Στις Ρυθμίσεις συστήματος, ενεργοποίησε το «LuLu» στην Πλήρη πρόσβαση στον δίσκο."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En Ajustes del Sistema, activa «LuLu» en Acceso total al disco."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dans Réglages Système, activez « LuLu » sous Accès complet au disque."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In Impostazioni di Sistema, abilita “LuLu” in Accesso completo al disco."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "시스템 설정의 전체 디스크 접근 권한에서 ‘LuLu’를 켜세요."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "W Ustawieniach systemowych włącz „LuLu” w sekcji Pełny dostęp do dysku."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nos Ajustes do Sistema, ative “LuLu” em Acesso Total ao Disco."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sistem Ayarları'nda, Tam Disk Erişimi altında “LuLu”yu etkinleştirin."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "У «Системних параметрах» увімкніть LuLu в розділі «Повний доступ до диска»."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سسٹم سیٹنگز میں، Full Disk Access کے تحت “LuLu” کو فعال کریں۔"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在系统设置的“完全磁盘访问权限”中启用“LuLu”。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在「系統設定」的「完全取用磁碟」中啟用「LuLu」。"
+          }
+        }
+      }
+    },
+    "Status: waiting for Full Disk Access.\nEnable “LuLu” in System Settings › Privacy & Security › Full Disk Access." : {
+      "comment" : "Status: waiting for Full Disk Access.\nEnable “LuLu” in System Settings › Privacy & Security › Full Disk Access.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Status: Warten auf Festplattenvollzugriff.\nAktiviere „LuLu“ in Systemeinstellungen › Datenschutz & Sicherheit › Festplattenvollzugriff."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Κατάσταση: αναμονή για Πλήρη πρόσβαση στον δίσκο.\nΕνεργοποίησε το «LuLu» στις Ρυθμίσεις συστήματος › Απόρρητο και ασφάλεια › Πλήρης πρόσβαση στον δίσκο."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estado: esperando Acceso total al disco.\nActiva «LuLu» en Ajustes del Sistema › Privacidad y seguridad › Acceso total al disco."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "État : en attente de l’accès complet au disque.\nActivez « LuLu » dans Réglages Système › Confidentialité et sécurité › Accès complet au disque."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stato: in attesa di Accesso completo al disco.\nAbilita “LuLu” in Impostazioni di Sistema › Privacy e sicurezza › Accesso completo al disco."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "상태: 전체 디스크 접근 권한을 기다리는 중.\n시스템 설정 › 개인정보 보호 및 보안 › 전체 디스크 접근 권한에서 ‘LuLu’를 켜세요."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Status: oczekiwanie na pełny dostęp do dysku.\nWłącz „LuLu” w: Ustawienia systemowe › Prywatność i ochrona › Pełny dostęp do dysku."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Status: aguardando Acesso Total ao Disco.\nAtive “LuLu” em Ajustes do Sistema › Privacidade e Segurança › Acesso Total ao Disco."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Durum: Tam Disk Erişimi bekleniyor.\nSistem Ayarları › Gizlilik ve Güvenlik › Tam Disk Erişimi'nde “LuLu”yu etkinleştirin."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Стан: очікування повного доступу до диска.\nУвімкніть LuLu: Системні параметри › Приватність і безпека › Повний доступ до диска."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حالت: Full Disk Access کا انتظار ہے۔\nSystem Settings › Privacy & Security › Full Disk Access میں “LuLu” کو فعال کریں۔"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "状态：正在等待完全磁盘访问权限。\n请在系统设置 › 隐私与安全性 › 完全磁盘访问权限中启用“LuLu”。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "狀態：正在等待「完全取用磁碟」權限。\n請在「系統設定」›「隱私權與安全性」›「完全取用磁碟」中啟用「LuLu」。"
+          }
+        }
+      }
+    },
+    "Status: not supported on this version of macOS" : {
+      "comment" : "Status: not supported on this version of macOS",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Status: Wird von dieser macOS-Version nicht unterstützt"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Κατάσταση: δεν υποστηρίζεται σε αυτήν την έκδοση του macOS"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estado: no compatible con esta versión de macOS"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "État : non pris en charge sur cette version de macOS"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stato: non supportato su questa versione di macOS"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "상태: 이 macOS 버전에서는 지원되지 않습니다"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Status: nieobsługiwane w tej wersji macOS"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Status: não compatível com esta versão do macOS"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Durum: macOS'in bu sürümünde desteklenmiyor"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Стан: не підтримується в цій версії macOS"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حالت: macOS کے اس ورژن پر تعاون یافتہ نہیں"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "状态：此版本的 macOS 不支持"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "狀態：此版本的 macOS 不支援"
+          }
+        }
+      }
+    },
+    "Status: failed to enable" : {
+      "comment" : "Status: failed to enable",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Status: Aktivierung fehlgeschlagen"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Κατάσταση: αποτυχία ενεργοποίησης"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estado: no se pudo activar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "État : échec de l’activation"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stato: attivazione non riuscita"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "상태: 활성화 실패"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Status: nie udało się włączyć"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Status: falha ao ativar"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Durum: etkinleştirilemedi"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Стан: не вдалося ввімкнути"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حالت: فعال کرنے میں ناکامی"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "状态：启用失败"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "狀態：啟用失敗"
           }
         }
       }

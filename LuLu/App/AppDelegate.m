@@ -14,6 +14,9 @@
 #import "Extension.h"
 #import "AppDelegate.h"
 
+#import <bsm/libbsm.h>
+#import <Security/Security.h>
+
 /* GLOBALS */
 
 //log handle
@@ -31,7 +34,99 @@ XPCDaemonClient* xpcDaemonClient = nil;
 
 @end
 
+//who may ask LuLu to quit, when self-defense is active
+// loginwindow: logout/restart/shutdown, Dock & Activity Monitor: the user ...and LuLu itself
+#define QUIT_REQUIREMENT @"(anchor apple and (identifier \"com.apple.loginwindow\" or identifier \"com.apple.dock\" or identifier \"com.apple.ActivityMonitor\")) or (anchor apple generic and certificate leaf[subject.OU] = \"VBG97UB4TA\")"
+
+//is the sender of a (quit) apple event allowed?
+// identified by its audit token, which is set by the system (so, can't be spoofed)
+static BOOL isAllowedQuitSender(NSAppleEventDescriptor* event, NSString** sender)
+{
+    //allowed
+    BOOL allowed = NO;
+
+    //sender's audit token
+    NSData* token = [event attributeDescriptorForKeyword:keySenderAuditTokenAttr].data;
+
+    //code refs
+    SecCodeRef code = NULL;
+    SecStaticCodeRef staticCode = NULL;
+    SecRequirementRef requirement = NULL;
+
+    //signing info
+    CFDictionaryRef info = NULL;
+
+    //init
+    *sender = @"unknown";
+
+    //sanity check
+    if(sizeof(audit_token_t) != token.length) goto bail;
+
+    //sender's code
+    if(errSecSuccess != SecCodeCopyGuestWithAttributes(NULL, (__bridge CFDictionaryRef)@{(__bridge NSString*)kSecGuestAttributeAudit:token}, kSecCSDefaultFlags, &code)) goto bail;
+
+    //sender's identifier (for logging)
+    if( (errSecSuccess == SecCodeCopyStaticCode(code, kSecCSDefaultFlags, &staticCode)) &&
+        (errSecSuccess == SecCodeCopySigningInformation(staticCode, kSecCSDefaultFlags, &info)) &&
+        (nil != ((__bridge NSDictionary*)info)[(__bridge NSString*)kSecCodeInfoIdentifier]) )
+    {
+        *sender = ((__bridge NSDictionary*)info)[(__bridge NSString*)kSecCodeInfoIdentifier];
+    }
+
+    //meets requirement?
+    if(errSecSuccess != SecRequirementCreateWithString((__bridge CFStringRef)QUIT_REQUIREMENT, kSecCSDefaultFlags, &requirement)) goto bail;
+    allowed = (errSecSuccess == SecCodeCheckValidity(code, kSecCSDefaultFlags, requirement));
+
+bail:
+
+    if(NULL != info) CFRelease(info);
+    if(NULL != requirement) CFRelease(requirement);
+    if(NULL != staticCode) CFRelease(staticCode);
+    if(NULL != code) CFRelease(code);
+
+    return allowed;
+}
+
 @implementation AppDelegate
+
+//asked to quit
+// when self-defense is active, refuse if another (non-allowed) program is asking
+// note: the user quitting via LuLu's own menu isn't an apple event, so is always allowed
+-(NSApplicationTerminateReply)applicationShouldTerminate:(NSApplication*)application
+{
+    //sender
+    NSString* sender = nil;
+
+    //(any) apple event that triggered this
+    NSAppleEventDescriptor* event = NSAppleEventManager.sharedAppleEventManager.currentAppleEvent;
+
+    //not a quit request (from another program)?
+    if( (nil == event) ||
+        (kAEQuitApplication != event.eventID) )
+    {
+        return NSTerminateNow;
+    }
+
+    //self-defense not active?
+    if(SelfDefenseActive != [xpcDaemonClient selfDefenseStatus])
+    {
+        return NSTerminateNow;
+    }
+
+    //sender allowed?
+    if(YES == isAllowedQuitSender(event, &sender))
+    {
+        //log msg
+        os_log(logHandle, "self-defense: allowed quit request from %{public}@", sender);
+
+        return NSTerminateNow;
+    }
+
+    //log msg
+    os_log(logHandle, "self-defense: denied quit request from %{public}@", sender);
+
+    return NSTerminateCancel;
+}
 
 @synthesize aboutWindowController;
 @synthesize prefsWindowController;
@@ -78,13 +173,20 @@ XPCDaemonClient* xpcDaemonClient = nil;
     }
     
     //Apple: item's w/ System Extensions must be run from /Applications 🤷🏻‍♂️
+    // ...so offer to move (copy) it there & relaunch
     if(![NSBundle.mainBundle.bundlePath hasPrefix:@"/Applications/"])
     {
         //dbg msg
         os_log_debug(logHandle, "LuLu running from %{public}@, not from within /Applications", NSBundle.mainBundle.bundlePath);
         
         //show alert
-        showAlert(NSAlertStyleInformational, NSLocalizedString(@"LuLu must run from within /Applications\r\n", @"LuLu must run from within /Applications\r\n"), NSLocalizedString(@"...please copy it into /Applications and re-launch.", @"...please copy it into /Applications and re-launch."), @[NSLocalizedString(@"OK",@"OK")]);
+        // default button: move & relaunch
+        if(NSAlertFirstButtonReturn == showAlert(NSAlertStyleInformational, NSLocalizedString(@"LuLu must run from within /Applications\r\n", @"LuLu must run from within /Applications\r\n"), NSLocalizedString(@"Move it to /Applications and relaunch?", @"Move it to /Applications and relaunch?"), @[NSLocalizedString(@"Move & Relaunch", @"Move & Relaunch"), NSLocalizedString(@"Quit", @"Quit")]))
+        {
+            //move & relaunch
+            // on success, this relaunches (the new copy) then exits
+            [self moveToApplicationsAndRelaunch];
+        }
         
         //exit
         [NSApplication.sharedApplication terminate:self];
@@ -285,27 +387,33 @@ XPCDaemonClient* xpcDaemonClient = nil;
                     //dbg msg
                     os_log_debug(logHandle, "network filter activated/enabled");
                     
-                    //wait to ensure extension is up an running
-                    do
-                    {
-                        //dbg msg
-                        os_log_debug(logHandle, "waiting for %{public}@", EXT_BUNDLE_ID);
-                        
-                        //nap
-                        [NSThread sleepForTimeInterval:0.25f];
-                        
-                    } while(YES != [extension isExtensionRunning]);
-                    
-                    //dbg msg
-                    os_log_debug(logHandle, "%{public}@ is off and running", EXT_BUNDLE_ID);
-
-                    //init XPC client & wait for the daemon to be ready
+                    //init XPC client
                     xpcDaemonClient = [[XPCDaemonClient alloc] init];
-                    if(YES != [xpcDaemonClient waitForDaemon:20])
+                    
+                    //wait for the extension to (start &) check in
+                    // if it doesn't, (once) deactivate & reactivate it, then wait again
+                    // ...as an (in-place) upgrade can leave the extension running, but unreachable (XPC service never registered)
+                    if(YES != [xpcDaemonClient waitForDaemon:DAEMON_READY_TIMEOUT])
                     {
                         //err msg
-                        os_log_error(logHandle, "ERROR: timed out waiting for daemon ...will continue anyway");
+                        os_log_error(logHandle, "ERROR: extension didn't check in within %d seconds, will deactivate & reactivate", DAEMON_READY_TIMEOUT);
+                        
+                        //reactivate, re-enable network filter, and wait (again) for check in
+                        if( (nil != [extension reactivate]) ||
+                            (YES != [[[Extension alloc] init] toggleNetworkExtension:ACTION_ACTIVATE]) ||
+                            (YES != [xpcDaemonClient waitForDaemon:DAEMON_READY_TIMEOUT]) )
+                        {
+                            //err msg
+                            os_log_error(logHandle, "ERROR: extension (still) not responding ...will continue anyway");
+                        }
                     }
+                    
+                    //(re)enable XPC error alerts
+                    // (suppressed while waiting for the extension)
+                    xpcDaemonClient.suppressXPCErrorAlert = NO;
+                    
+                    //dbg msg
+                    os_log(logHandle, "%{public}@ is off and running", EXT_BUNDLE_ID);
 
                     //complete initialization on main thread
                     dispatch_async(dispatch_get_main_queue(), ^{
@@ -334,6 +442,106 @@ XPCDaemonClient* xpcDaemonClient = nil;
         });
     }
 
+bail:
+    
+    return;
+}
+
+//move (copy) app into /Applications & relaunch it (from there)
+// invoked when LuLu was launched from elsewhere (e.g. ~/Downloads), as system extensions require /Applications
+-(void)moveToApplicationsAndRelaunch
+{
+    //destination
+    NSString* destination = nil;
+    
+    //error
+    NSError* error = nil;
+    
+    //relaunch task
+    NSTask* task = nil;
+    
+    //init destination
+    destination = [@"/Applications" stringByAppendingPathComponent:APP_NAME];
+    
+    //dbg msg
+    os_log_debug(logHandle, "moving %{public}@ to %{public}@", NSBundle.mainBundle.bundlePath, destination);
+    
+    //quit any other running LuLu
+    // e.g. an older copy (in /Applications) that's about to be replaced
+    for(NSRunningApplication* instance in [NSRunningApplication runningApplicationsWithBundleIdentifier:NSBundle.mainBundle.bundleIdentifier])
+    {
+        //skip self
+        if(getpid() == instance.processIdentifier)
+        {
+            //skip
+            continue;
+        }
+        
+        //dbg msg
+        os_log_debug(logHandle, "terminating other running instance: %{public}@ (pid: %d)", instance.bundleURL.path, instance.processIdentifier);
+        
+        //terminate
+        [instance forceTerminate];
+    }
+    
+    //remove any existing copy
+    // move it to the trash (recoverable), rather than deleting it
+    if(YES == [NSFileManager.defaultManager fileExistsAtPath:destination])
+    {
+        //trash
+        if(YES != [NSFileManager.defaultManager trashItemAtURL:[NSURL fileURLWithPath:destination] resultingItemURL:nil error:&error])
+        {
+            //err msg
+            os_log_error(logHandle, "ERROR: failed to remove existing %{public}@ (error: %{public}@)", destination, error);
+            
+            //show alert
+            showAlert(NSAlertStyleCritical, NSLocalizedString(@"ERROR: failed to move LuLu", @"ERROR: failed to move LuLu"), [NSString stringWithFormat:NSLocalizedString(@"Could not replace existing %@\r\n\r\n%@", @"Could not replace existing %@\r\n\r\n%@"), destination, error.localizedDescription], @[NSLocalizedString(@"OK", @"OK")]);
+            
+            //bail
+            goto bail;
+        }
+    }
+    
+    //copy
+    if(YES != [NSFileManager.defaultManager copyItemAtPath:NSBundle.mainBundle.bundlePath toPath:destination error:&error])
+    {
+        //err msg
+        os_log_error(logHandle, "ERROR: failed to copy to %{public}@ (error: %{public}@)", destination, error);
+        
+        //show alert
+        showAlert(NSAlertStyleCritical, NSLocalizedString(@"ERROR: failed to move LuLu", @"ERROR: failed to move LuLu"), [NSString stringWithFormat:NSLocalizedString(@"Could not copy to %@\r\n\r\n%@", @"Could not copy to %@\r\n\r\n%@"), destination, error.localizedDescription], @[NSLocalizedString(@"OK", @"OK")]);
+        
+        //bail
+        goto bail;
+    }
+    
+    //dbg msg
+    os_log_debug(logHandle, "relaunching from %{public}@", destination);
+    
+    //relaunch (new copy)
+    // via 'open -n', so the new instance starts while we're still exiting
+    task = [[NSTask alloc] init];
+    task.executableURL = [NSURL fileURLWithPath:@"/usr/bin/open"];
+    task.arguments = @[@"-n", @"-a", destination];
+    if(YES != [task launchAndReturnError:&error])
+    {
+        //err msg
+        os_log_error(logHandle, "ERROR: failed to relaunch %{public}@ (error: %{public}@)", destination, error);
+        
+        //show alert
+        showAlert(NSAlertStyleCritical, NSLocalizedString(@"ERROR: failed to relaunch LuLu", @"ERROR: failed to relaunch LuLu"), [NSString stringWithFormat:NSLocalizedString(@"Could not launch %@\r\n\r\n%@", @"Could not launch %@\r\n\r\n%@"), destination, error.localizedDescription], @[NSLocalizedString(@"OK", @"OK")]);
+        
+        //bail
+        goto bail;
+    }
+    
+    //wait for 'open' to complete
+    [task waitUntilExit];
+    
+    //exit (now)
+    // nothing else has been initialized yet
+    exit(0);
+    
 bail:
     
     return;
@@ -722,7 +930,38 @@ bail:
             [self check4Update];
        });
     }
+
+    //rules were (passively) created while LuLu wasn't running/no user was logged in?
+    // clear flag, then tell user
+    if(YES == [preferences[PREF_AWAY_RULES] boolValue])
+    {
+        //clear
+        [xpcDaemonClient updatePreferences:@{PREF_AWAY_RULES:@NO}];
+
+        //tell user
+        // async, so as not to hold up initialization
+        dispatch_async(dispatch_get_main_queue(), ^{
+            [self showAwayRulesAlert];
+        });
+    }
     
+    return;
+}
+
+//tell user that rules were (passively) created while LuLu wasn't running
+// ...and (if they want) show them
+-(void)showAwayRulesAlert
+{
+    //show alert
+    NSModalResponse response = showAlert(NSAlertStyleInformational, NSLocalizedString(@"Rules Were Created While LuLu Wasn't Running", @"Rules Were Created While LuLu Wasn't Running"), NSLocalizedString(@"Programs made connections while LuLu wasn't running (or no user was logged in).\r\nThese were allowed, and rules were created for you to review.", @"Programs made connections while LuLu wasn't running (or no user was logged in).\r\nThese were allowed, and rules were created for you to review."), @[NSLocalizedString(@"Show Rules", @"Show Rules"), NSLocalizedString(@"OK", @"OK")]);
+
+    //show (passive) rules
+    if(NSAlertFirstButtonReturn == response)
+    {
+        [self showRules:nil];
+        [self.rulesWindowController showView:RULE_TYPE_PASSIVE];
+    }
+
     return;
 }
 
@@ -736,8 +975,8 @@ bail:
     update = [[Update alloc] init];
     
     //check for update
-    // 'updateResponse newVersion:' method will be called when check is done
-    [update checkForUpdate:^(NSUInteger result, NSString* newVersion) {
+    // automatic check, so use 'stable' channel (products.json)
+    [update checkForUpdate:Update_Channel_Stable completionHandler:^(NSUInteger result, NSString* newVersion, NSString* url) {
         
         //handle response
         // new version, show popup
@@ -771,8 +1010,8 @@ bail:
                 self.updateWindowController = [[UpdateWindowController alloc] initWithWindowNibName:@"UpdateWindow"];
                 
                 //configure
-                [self.updateWindowController configure:[NSString stringWithFormat:NSLocalizedString(@"a new version (%@) is available!",@"a new version (%@) is available!"), newVersion]];
-                
+                [self.updateWindowController configure:[NSString stringWithFormat:NSLocalizedString(@"a new version (%@) is available!",@"a new version (%@) is available!"), newVersion] url:url];
+
                 //center window
                 [self.updateWindowController.window center];
                 

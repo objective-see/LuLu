@@ -38,8 +38,7 @@ extern NSMutableDictionary* alerts;
 @synthesize virusTotalButton;
 @synthesize signingInfoButton;
 
-#define DEFAULT_WINDOW_HEIGHT 244
-#define DEFAULT_WINDOW_HEIGHT_EXPANDED 452
+#define DEFAULT_WINDOW_HEIGHT 216
 
 //center window
 // also, transparency
@@ -59,6 +58,9 @@ extern NSMutableDictionary* alerts;
     //move via background
     self.window.movableByWindowBackground = YES;
     
+    // A long executable name must truncate instead of widening the alert.
+    [self.processName setContentCompressionResistancePriority:NSLayoutPriorityDefaultLow forOrientation:NSLayoutConstraintOrientationHorizontal];
+
     //set hour formatter
     NSNumberFormatter *hoursFormatter = [[NSNumberFormatter alloc] init];
     hoursFormatter.minimum = @0;
@@ -74,6 +76,51 @@ extern NSMutableDictionary* alerts;
     self.ruleDurationMinutes.formatter = minutesFormatter;
     
     return;
+}
+
+// Use native materials and controls while retaining the existing alert actions.
+-(void)configureNativeAppearance
+{
+    self.processName.font = [NSFont systemFontOfSize:21 weight:NSFontWeightSemibold];
+    self.processName.lineBreakMode = NSLineBreakByTruncatingTail;
+    self.processName.toolTip = self.processName.stringValue;
+    self.alertMessage.font = [NSFont systemFontOfSize:15];
+    self.alertMessage.textColor = NSColor.labelColor;
+    self.alertMessage.textContainerInset = NSZeroSize;
+    self.alertMessage.enclosingScrollView.drawsBackground = NO;
+
+    NSView* content = self.window.contentView;
+    for(NSView* view in content.subviews)
+    {
+        if([view isKindOfClass:NSButton.class] && ((NSButton*)view).action == @selector(handleUserResponse:))
+            ((NSButton*)view).font = [NSFont systemFontOfSize:14 weight:NSFontWeightSemibold];
+    }
+
+    // Keep older SDKs and the macOS 10.15 deployment target supported.
+#if __MAC_OS_X_VERSION_MAX_ALLOWED >= 260000
+    if(@available(macOS 26.0, *))
+    {
+        //(liquid) glass
+        // wraps content view, and gives the block/allow (push) buttons glass bezels
+        // note: the inspection buttons (signing info, ancestry, VirusTotal) are borderless, so stay as plain icons
+        applyGlass(self.window);
+
+        // 'expires in' (HH/mm) fields: drop the bezel & draw a flat (control-colored) rounded background
+        // ...on glass, the system bezel is always drawn as a dark/opaque box, regardless of
+        //    'bezelStyle', 'drawsBackground', or 'backgroundColor' (verified on macOS 26/27)
+        for(NSTextField* field in @[self.ruleDurationHours, self.ruleDurationMinutes])
+        {
+            field.bezeled = NO;
+            field.drawsBackground = NO;
+            field.alignment = NSTextAlignmentCenter;
+            // w/o a bezel, the (scrollable) cell top-aligns its text; single-line mode vertically centers it
+            field.usesSingleLineMode = YES;
+            field.wantsLayer = YES;
+            field.layer.cornerRadius = 6;
+            field.layer.backgroundColor = NSColor.controlColor.CGColor;
+        }
+    }
+#endif
 }
 
 //delegate method
@@ -366,6 +413,9 @@ extern NSMutableDictionary* alerts;
     //show touch bar
     [self initTouchBar];
 
+    // Keep collapsed details out of the accessibility tree as well as off-screen.
+    self.options.hidden = YES;
+
     //default height
     height = DEFAULT_WINDOW_HEIGHT;
     
@@ -407,6 +457,8 @@ extern NSMutableDictionary* alerts;
         self.ruleDurationAlways.state = NSControlStateValueOn;
     }
     
+    [self configureNativeAppearance];
+
 bail:
     
     return;
@@ -999,8 +1051,8 @@ bail:
         windowFrame.size.height += NSHeight(self.options.frame); //NSHeight(self.options.frame);
         windowFrame.origin.y -= NSHeight(self.options.frame);
         
-        [self.window setContentMinSize:NSMakeSize(self.window.frame.size.width, DEFAULT_WINDOW_HEIGHT_EXPANDED)];
-        [self.window setContentMaxSize:NSMakeSize(self.window.frame.size.width, DEFAULT_WINDOW_HEIGHT_EXPANDED)];
+        [self.window setContentMinSize:NSMakeSize(self.window.frame.size.width, DEFAULT_WINDOW_HEIGHT + NSHeight(self.options.frame))];
+        [self.window setContentMaxSize:NSMakeSize(self.window.frame.size.width, DEFAULT_WINDOW_HEIGHT + NSHeight(self.options.frame))];
         
         [self.options setHidden:NO];
         
@@ -1026,7 +1078,7 @@ bail:
     }
         
     //resize
-    [self.window setFrame:windowFrame display:YES animate:YES];
+    [self.window setFrame:windowFrame display:YES animate:!NSWorkspace.sharedWorkspace.accessibilityDisplayShouldReduceMotion];
     
     return;
 }

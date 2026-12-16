@@ -23,6 +23,10 @@ NSString* getBundleExecutable(NSString* appPath);
 // extracted from Info.plist
 NSString* getAppVersion(void);
 
+//get (versioned) mach service name of extension
+// extracted from extension's Info.plist
+NSString* getMachServiceName(void);
+
 //get (true) parent
 NSDictionary* getRealParent(pid_t pid);
 
@@ -89,6 +93,10 @@ NSDate* dateAdded(NSString* file);
 
 //show an alert
 NSModalResponse showAlert(NSAlertStyle style, NSString* messageText, NSString* informativeText, NSArray* buttons);
+
+//apply (liquid) glass to a window
+// macOS 26+ only; returns NO (and leaves the window untouched) on older systems
+BOOL applyGlass(NSWindow* window);
 
 //get audit token for pid
 NSData* tokenForPid(pid_t pid);

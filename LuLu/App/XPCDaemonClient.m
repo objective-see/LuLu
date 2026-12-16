@@ -26,6 +26,9 @@ extern NSMutableDictionary* alerts;
 
 @property(atomic, assign)BOOL reportedXPCConnectionError;
 
+//check (back) in w/ the extension
+-(void)checkBackIn:(NSUInteger)attemptsLeft;
+
 @end
 
 @implementation XPCDaemonClient
@@ -52,7 +55,7 @@ extern NSMutableDictionary* alerts;
 -(void)createConnection
 {
     //alloc/init
-    daemon = [[NSXPCConnection alloc] initWithMachServiceName:DAEMON_MACH_SERVICE options:0];
+    daemon = [[NSXPCConnection alloc] initWithMachServiceName:getMachServiceName() options:0];
 
     //set remote object interface
     self.daemon.remoteObjectInterface = [NSXPCInterface interfaceWithProtocol:@protocol(XPCDaemonProtocol)];
@@ -64,6 +67,24 @@ extern NSMutableDictionary* alerts;
     // this will allow daemon to invoke user methods!
     self.daemon.exportedObject = [[XPCUser alloc] init];
 
+    //set interruption handler
+    // fires if the extension exits while we're connected (e.g. replaced during an upgrade, or crashed & relaunched)
+    // ...the (new) extension has no client until we talk to it (so can't deliver alerts), so check back in
+    __weak typeof(self) weakSelf = self;
+    __weak NSXPCConnection* connection = self.daemon;
+    self.daemon.interruptionHandler = ^{
+        
+        //stale (already replaced) connection? ignore
+        if( (nil == weakSelf) ||
+            (connection != weakSelf.daemon) ) return;
+        
+        //log msg
+        os_log(logHandle, "XPC connection to extension was interrupted (extension exited/restarted?), will check back in");
+        
+        //check back in
+        [weakSelf checkBackIn:5];
+    };
+    
     //resume
     [self.daemon resume];
 
@@ -88,46 +109,110 @@ extern NSMutableDictionary* alerts;
     return;
 }
 
+//check (back) in w/ the extension, after our connection was interrupted
+// note: a message after an interruption (re)connects to the mach service
+//       ...but fails if the (new) extension isn't up yet, so retry (bounded)
+-(void)checkBackIn:(NSUInteger)attemptsLeft
+{
+    //check in
+    [[self.daemon remoteObjectProxyWithErrorHandler:^(NSError* proxyError) {
+        
+        //err msg
+        os_log_error(logHandle, "ERROR: check (back) in failed (error: %{public}@), attempts left: %lu", proxyError, (unsigned long)attemptsLeft-1);
+        
+        //toss the (dead) connection
+        [self reconnect];
+        
+        //retry (after a sec)?
+        if(attemptsLeft > 1)
+        {
+            dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(1.0 * NSEC_PER_SEC)), dispatch_get_global_queue(QOS_CLASS_DEFAULT, 0), ^{
+                [self checkBackIn:attemptsLeft-1];
+            });
+        }
+        
+    }] checkIn:^(BOOL checkedIn) {
+        
+        //log msg
+        os_log(logHandle, "checked (back) in with extension: %d", checkedIn);
+    }];
+    
+    return;
+}
+
 //wait for the daemon to be up & accepting XPC connections
--(BOOL)waitForDaemon:(NSUInteger)maxAttempts
+-(BOOL)waitForDaemon:(NSTimeInterval)timeout
 {
     //flag
     __block BOOL ready = NO;
+    
+    //deadline
+    NSDate* deadline = [NSDate dateWithTimeIntervalSinceNow:timeout];
 
     //dbg msg
     os_log_debug(logHandle, "waiting for daemon to be ready...");
 
     //don't alarm the user w/ (expected) errors while we wait
+    // note: caller re-enables alerts once done (it may reactivate the extension & wait again)
     self.suppressXPCErrorAlert = YES;
 
     //try until the daemon replies (or we give up)
-    for(NSUInteger attempt = 0; attempt < maxAttempts; attempt++)
+    while(YES != ready)
     {
+        //timed out flag
+        __block BOOL timedOut = NO;
+        
+        //wait semaphore
+        dispatch_semaphore_t semaphore = dispatch_semaphore_create(0);
+        
         //check in
-        [[self.daemon synchronousRemoteObjectProxyWithErrorHandler:^(NSError * proxyError)
+        // async + bounded wait, so an (alive but) unresponsive extension can't stall us forever
+        [[self.daemon remoteObjectProxyWithErrorHandler:^(NSError * proxyError)
         {
-            //handle error
-            // rebuilds the (now dead) connection for the next attempt
-            [self handleXPCError:proxyError method:__PRETTY_FUNCTION__];
+            //(late) error from an attempt that already timed out? ignore
+            if(YES != timedOut)
+            {
+                //handle error
+                // rebuilds the (now dead) connection for the next attempt
+                [self handleXPCError:proxyError method:__PRETTY_FUNCTION__];
+            }
+            
+            //signal
+            dispatch_semaphore_signal(semaphore);
 
         }] checkIn:^(BOOL checkedIn)
         {
             //save
             ready = checkedIn;
+            
+            //signal
+            dispatch_semaphore_signal(semaphore);
         }];
+        
+        //wait (max 1s, but never past the deadline) for reply/error
+        if(0 != dispatch_semaphore_wait(semaphore, dispatch_time(DISPATCH_TIME_NOW, (int64_t)(MIN(1.0, MAX(0.1, [deadline timeIntervalSinceNow])) * NSEC_PER_SEC))))
+        {
+            //err msg
+            os_log_error(logHandle, "ERROR: daemon didn't answer check-in in time");
+            
+            //set flag
+            // ...then toss the (stuck) connection, for the next attempt
+            timedOut = YES;
+            [self reconnect];
+        }
 
         //ready? done
         if(YES == ready) break;
+        
+        //out of time? give up
+        if([deadline timeIntervalSinceNow] < 0) break;
 
-        //nap, then retry (w/ the rebuilt connection)
+        //nap, then retry
         [NSThread sleepForTimeInterval:0.25f];
     }
 
-    //(re)enable error alerts
-    self.suppressXPCErrorAlert = NO;
-
     //dbg msg
-    os_log_debug(logHandle, "daemon ready? %d", ready);
+    os_log(logHandle, "daemon ready? %d", ready);
 
     return ready;
 }
@@ -532,6 +617,27 @@ extern NSMutableDictionary* alerts;
     
     return uninstalled;
 
+}
+
+//get self-defense status (a 'SelfDefenseStatus')
+// note: synchronous, will block until daemon responds
+-(NSInteger)selfDefenseStatus
+{
+    //status
+    __block NSInteger status = 0;
+
+    //ask daemon
+    [[self.daemon synchronousRemoteObjectProxyWithErrorHandler:^(NSError * proxyError)
+    {
+        //err msg
+        os_log_error(logHandle, "ERROR: failed to execute daemon XPC method '%s' (error: %{public}@)", __PRETTY_FUNCTION__, proxyError);
+
+    }] selfDefenseStatus:^(NSInteger result)
+    {
+        status = result;
+    }];
+
+    return status;
 }
 
 @end

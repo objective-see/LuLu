@@ -148,11 +148,11 @@ extern BlockOrAllowList* blockList;
     //apply rules
     [self applySettings:filterSettings completionHandler:^(NSError * _Nullable error) {
 
-        //log msg
-        os_log_debug(logHandle, "'applySettings' completed");
-
         //error?
-        if(nil != error) os_log_error(logHandle, "ERROR: failed to apply filter settings: %@", error.localizedDescription);
+        if(nil != error) os_log_error(logHandle, "ERROR: failed to apply filter settings: %{public}@", error);
+        
+        //log msg
+        else os_log(logHandle, "filter started");
 
         //call completion handler
         completionHandler(error);
@@ -165,7 +165,7 @@ extern BlockOrAllowList* blockList;
 -(void)stopFilterWithReason:(NEProviderStopReason)reason completionHandler:(void (^)(void))completionHandler {
     
     //log msg
-    os_log_debug(logHandle, "method '%s' invoked with %ld", __PRETTY_FUNCTION__, (long)reason);
+    os_log(logHandle, "stopping filter (reason: %ld)", (long)reason);
     
     //extra dbg info
     if(NEProviderStopReasonUserInitiated == reason)
@@ -187,6 +187,19 @@ extern BlockOrAllowList* blockList;
 
     //required
     completionHandler();
+    
+    //exit
+    // the system expects a (system) extension to exit once its filter is stopped: otherwise it's flagged as
+    // failed and lingers, which can break the XPC (mach) service registration of the next (upgraded) version
+    // ...the system will (re)launch us when the filter is (re)enabled
+    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(0.5 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+        
+        //log msg
+        os_log(logHandle, "filter stopped, exiting");
+        
+        //bye
+        exit(0);
+    });
     
     return;
 }
@@ -278,6 +291,26 @@ extern BlockOrAllowList* blockList;
             Process* process = [self.cache objectForKey:flow.sourceAppAuditToken];
             if(process) {
                 [self addRelatedFlow:process.key flow:socketFlow];
+
+                //alert answered (& queue drained) in the meantime?
+                // pull the flow back & re-evaluate it, else it would sit paused, w/ nothing left to drain it
+                // note: it's not been paused yet (no verdict returned), so can't go thru 'processRelatedFlow:' (which resumes)
+                if(YES != [alerts isRelated:process])
+                {
+                    //flag
+                    BOOL held = NO;
+
+                    //pull from queue
+                    // unless something else already grabbed it
+                    @synchronized(self.relatedFlows)
+                    {
+                        held = [self.relatedFlows[process.key] containsObject:socketFlow];
+                        if(YES == held) [self removeRelatedFlow:socketFlow forKey:process.key];
+                    }
+
+                    //re-evaluate
+                    if(YES == held) return [self handleNewFlow:flow];
+                }
             }
             //no process
             // just allow
@@ -321,6 +354,13 @@ bail:
     {
         //err msg
         os_log_error(logHandle, "ERROR: failed to add rule for %{public}@", info[KEY_PATH]);
+    }
+
+    //set flag (once)
+    // so when the client (re)connects, it can tell the user to review such rules
+    else if(YES != [preferences.preferences[PREF_AWAY_RULES] boolValue])
+    {
+        [preferences update:@{PREF_AWAY_RULES:@YES} replace:NO];
     }
 
     return kFlowVerdictAllow;
@@ -379,8 +419,20 @@ bail:
 
     //CHECK:
     // process already exited (or zombie'd)? ...deny
+    // unless the flow was created on its behalf by a (still running) system process, e.g. mDNSResponder (see #920)
+    // as that socket belongs to the delegate & outlives the app (and is shared!), so dropping it would break it for everybody
     if(YES != isAlive(pid))
     {
+        //delegated? allow
+        // ...or loopback, when 'allow localhost' is set (socket may live on in a child, see #964)
+        if( (YES == [self isDelegated:flow]) ||
+            (YES == [self isAllowedLocalhost:flow]) )
+        {
+            //bail
+            // verdict defaults to allow
+            goto bail;
+        }
+
         //dbg msg
         os_log_debug(logHandle, "process %d has exited, DENYING flow", pid);
 
@@ -411,9 +463,20 @@ bail:
     // couldn't create process obj?
     if(nil == process)
     {
-        //process exited mid-lookup? ...deny
+        //process exited mid-lookup?
+        // same as above: allow if delegated, otherwise deny
         if(YES != isAlive(pid))
         {
+            //delegated? allow
+            // ...or loopback, when 'allow localhost' is set
+            if( (YES == [self isDelegated:flow]) ||
+                (YES == [self isAllowedLocalhost:flow]) )
+            {
+                //bail
+                // verdict defaults to allow
+                goto bail;
+            }
+
             //dbg msg
             os_log_debug(logHandle, "process %d exited during lookup, DENYING flow", pid);
 
@@ -572,9 +635,21 @@ bail:
         {
             //dbg msg
             os_log_debug(logHandle, "setting verdict to: BLOCK");
-            
+
             //deny
             verdict = kFlowVerdictBlock;
+
+            //...unless 'allow DNS traffic' is set and this is DNS the resolver is doing on the app's behalf
+            // dropping it would kill the resolver's shared socket (see #920) ...the app's own connections stay blocked
+            if( (YES == [preferences.preferences[PREF_ALLOW_DNS] boolValue]) &&
+                (YES == [self isResolverDNS:flow]) )
+            {
+                //dbg msg
+                os_log_debug(logHandle, "...but 'allow DNS traffic' is set and this is resolver DNS on the app's behalf, so allowing");
+
+                //allow
+                verdict = kFlowVerdictAllow;
+            }
         }
         //allow (msg)
         else os_log_debug(logHandle, "rule says: ALLOW");
@@ -611,9 +686,20 @@ bail:
         {
             //dbg msg
             os_log_debug(logHandle, "passive mode: action is 'block', so blocking %d/%{public}@", process.pid, process.binary.name);
-            
+
             //block
             verdict = kFlowVerdictBlock;
+
+            //...unless 'allow DNS traffic' is set and this is DNS the resolver is doing on the app's behalf (see #920)
+            if( (YES == [preferences.preferences[PREF_ALLOW_DNS] boolValue]) &&
+                (YES == [self isResolverDNS:flow]) )
+            {
+                //dbg msg
+                os_log_debug(logHandle, "passive mode: ...but this is resolver DNS on the app's behalf, so allowing");
+
+                //allow
+                verdict = kFlowVerdictAllow;
+            }
         }
         
         //create rule?
@@ -968,7 +1054,11 @@ bail:
     // match on this if you want detailed insight into LuLu's decision
     // log stream --level debug --predicate 'subsystem == "com.objective-see.lulu" && composedMessage BEGINSWITH "[LULU]"'
     os_log_debug(logHandle, "[LULU] PROCESS: %{public}@, FLOW (endpoint): %{public}@, RULE: %{public}@, verdict: %ld", process.path, ((NEFilterSocketFlow*)flow).remoteEndpoint, matchingRule, verdict);
-    
+
+    //blocked?
+    // log at default level (so it's persisted)
+    if(kFlowVerdictBlock == verdict) os_log(logHandle, "blocked %{public}@ -> %{public}@ (rule: %{public}@)", process.path, ((NEFilterSocketFlow*)flow).remoteEndpoint, matchingRule);
+
     return verdict;
 }
 
@@ -994,6 +1084,20 @@ bail:
     __weak typeof(self) weakSelf = self;
     __weak NEFilterSocketFlow* weakFlow = flow;
 
+    //(process) key
+    // captured, as a failed delivery has no (user) response to pull it from
+    NSString* key = alert[KEY_KEY];
+
+    //save as shown
+    // needed so related (same process!) alerts aren't delivered as well
+    // note: done *before* delivery, so a client disconnect/XPC error that lands right after delivery
+    //       finds (and cleans up) this state ...otherwise the alert stays 'shown' forever, w/ no one to answer it
+    [alerts addShown:alert];
+
+    //track the primary (paused) flow alongside related flows
+    // so it's resumed on reply (via processRelatedFlow), reaped if the process dies, or released on disconnect
+    [self addRelatedFlow:key flow:flow];
+
     //deliver alert
     // and process user response
     if(YES != [alerts deliver:alert reply:^(NSDictionary* alert)
@@ -1001,6 +1105,15 @@ bail:
         //re-strengthen to avoid races within the block
         __strong typeof(weakSelf) strongSelf = weakSelf;
         __strong NEFilterSocketFlow* strongFlow = weakFlow;
+
+        //no response?
+        // (async) XPC error, e.g. client went away, or dropped the reply
+        if(nil == alert)
+        {
+            //handle
+            [strongSelf alertFailed:key];
+            return;
+        }
 
         //log msg
         // note, this msg persists in log
@@ -1019,8 +1132,12 @@ bail:
                 : [NEFilterNewFlowVerdict allowVerdict];
 
             //resume this (alerted) flow, & pull it from the queue so it isn't re-processed below
-            [strongSelf resumeFlow:strongFlow withVerdict:verdict];
-            [strongSelf removeRelatedFlow:strongFlow forKey:alert[KEY_KEY]];
+            // note: may be gone, if its process exited (and so it was reaped) before the user responded
+            if(nil != strongFlow)
+            {
+                [strongSelf resumeFlow:strongFlow withVerdict:verdict];
+                [strongSelf removeRelatedFlow:strongFlow forKey:alert[KEY_KEY]];
+            }
         }
         //otherwise create a rule (from user's response)
         else
@@ -1044,25 +1161,27 @@ bail:
         [strongSelf processRelatedFlow:alert[KEY_KEY]];
     }])
     {
-        //failed to deliver, so allow
-        [self resumeFlow:flow withVerdict:[NEFilterNewFlowVerdict allowVerdict]];
-
-        //process related flows
-        [self processRelatedFlow:alert[KEY_KEY]];
+        //failed to deliver
+        [self alertFailed:key];
     }
-    
-    //delivered to user
-    else
-    {
-        //save as shown
-        // needed so related (same process!) alerts aren't delivered as well
-        [alerts addShown:alert];
 
-        //track the primary (paused) flow alongside related flows
-        // so it's resumed on reply (via processRelatedFlow), reaped if the process dies, or released on disconnect
-        [self addRelatedFlow:alert[KEY_KEY] flow:(NEFilterSocketFlow*)flow];
-    }
-    
+    return;
+}
+
+//alert wasn't delivered (or its response was lost)
+// un-'show' it & allow all held flows for the process (the alerted flow is tracked as related, so it's included)
+// note: safe to run alongside the XPC invalidation handler's cleanup, as 'resumeFlowsForKey:' drops the key under the lock
+-(void)alertFailed:(NSString*)key
+{
+    //dbg msg
+    os_log_debug(logHandle, "alert for %{public}@ wasn't delivered/answered, cleaning up", key);
+
+    //remove from 'shown'
+    [alerts removeShown:key];
+
+    //allow (& release) all held flows
+    [self resumeFlowsForKey:key verdict:[NEFilterNewFlowVerdict allowVerdict]];
+
     return;
 }
 
@@ -1159,20 +1278,27 @@ bail:
 // pass a (process) key to resume just that one; pass nil to resume all keys
 -(void)resumeFlowsForKey:(NSString*)key verdict:(NEFilterNewFlowVerdict*)verdict
 {
+    //flows to resume
+    NSMutableArray* flows = [NSMutableArray array];
+    
     //sync
+    // grab held flows & drop the key(s)
     @synchronized(self.relatedFlows)
     {
         //one key, or all keys (nil)
         NSArray* keys = (nil != key) ? @[key] : self.relatedFlows.allKeys;
         for(NSString* k in keys)
         {
-            //resume each held flow, then drop the key
-            for(NEFilterSocketFlow* flow in self.relatedFlows[k])
-            {
-                [self resumeFlow:flow withVerdict:verdict];
-            }
+            [flows addObjectsFromArray:[self.relatedFlows[k] array]];
             [self.relatedFlows removeObjectForKey:k];
         }
+    }
+    
+    //resume
+    // outside the lock, as the framework may sync w/ the provider queue
+    for(NEFilterSocketFlow* flow in flows)
+    {
+        [self resumeFlow:flow withVerdict:verdict];
     }
 
     return;
@@ -1203,6 +1329,9 @@ bail:
 // 2. temporary ('while process runs') rules whose process exited, plus any expired rules
 -(void)reapDeadFlows
 {
+    //flows to resume
+    NSMutableArray* flows = [NSMutableArray array];
+    
     //dbg msg
     os_log_debug(logHandle, "cleaning up flows from terminated processes...");
 
@@ -1212,28 +1341,47 @@ bail:
         //note: iterating a snapshot (allKeys), so safe to mutate the dict in the loop
         for(NSString* key in self.relatedFlows.allKeys)
         {
-            //pid via the flow's (kernel) audit token; all flows for a key share the process
-            NEFilterSocketFlow* flow = [self.relatedFlows[key] firstObject];
-            if(nil == flow) continue;
-            pid_t pid = audit_token_to_pid(*(audit_token_t*)flow.sourceAppAuditToken.bytes);
-
-            //process still alive?
-            // leave its flows be (still awaiting a verdict)
-            if((0 != pid) &&
-               (YES == isAlive(pid)))
+            //check each flow
+            // note: iterating a copy, so safe to remove from the queue in the loop
+            for(NEFilterSocketFlow* flow in [self.relatedFlows[key] copy])
             {
-                continue;
+                //pid via the flow's (kernel) audit token
+                pid_t pid = audit_token_to_pid(*(audit_token_t*)flow.sourceAppAuditToken.bytes);
+
+                //process still alive?
+                // leave its flow be (still awaiting a verdict)
+                if((0 != pid) &&
+                   (YES == isAlive(pid)))
+                {
+                    continue;
+                }
+
+                //process is gone
+                // grab its held flow
+                os_log_debug(logHandle, "process %d (key: %{public}@) has exited; reaping its flow", pid, key);
+                [flows addObject:flow];
+                [self.relatedFlows[key] removeObject:flow];
             }
 
-            //process is gone
-            // drop all its held flows, then clear its (now-stale) alert state
-            os_log_debug(logHandle, "process %d (key: %{public}@) has exited; reaping its flows", pid, key);
-            [self resumeFlowsForKey:key verdict:[NEFilterNewFlowVerdict dropVerdict]];
-            [alerts removeShown:key];
+            //no flows left for key?
+            // remove key, but leave any 'shown' alert as is: it's only ever cleared by the user's reply
+            // (or the client going away), so a new instance of the process gets no (duplicate) alert
+            if(0 == [self.relatedFlows[key] count])
+            {
+                [self.relatedFlows removeObjectForKey:key];
+            }
         }
 
         //dbg msg
         os_log_debug(logHandle, "related flows remaining: %lu key(s)", (unsigned long)self.relatedFlows.count);
+    }
+    
+    //resume (drop) held flows of exited processes
+    // ...except any created on their behalf by a (still running) delegate: those are allowed (see 'isDelegated:')
+    // note: outside the lock, as the framework may sync w/ the provider queue
+    for(NEFilterSocketFlow* held in flows)
+    {
+        [self resumeFlow:held withVerdict:(YES == [self isDelegated:held]) ? [NEFilterNewFlowVerdict allowVerdict] : [NEFilterNewFlowVerdict dropVerdict]];
     }
 
     //also clean up rules whose process has exited (temp/process rules) or that have expired
@@ -1245,6 +1393,132 @@ bail:
     }
 
     return;
+}
+
+//is this DNS (UDP, remote port 53) that the system resolver is doing on the app's behalf?
+// the flow is attributed to the app, but the socket is mDNSResponder's and is shared by every process
+// resolving that name ...so dropping it breaks resolution of that name for all of them (see #920)
+// note: only the resolver gets this exemption; other delegates (nsurlsessiond, web content, etc.) do not
+-(BOOL)isResolverDNS:(NEFilterFlow*)flow
+{
+    //delegate's token
+    NSData* token = nil;
+
+    //not UDP, or not remote port 53?
+    if( (IPPROTO_UDP != ((NEFilterSocketFlow*)flow).socketProtocol) ||
+        (YES != [((NWHostEndpoint*)((NEFilterSocketFlow*)flow).remoteEndpoint).port isEqualToString:@"53"]) )
+    {
+        //bail
+        return NO;
+    }
+
+    //grab (delegate's) token
+    // macOS 13+ only
+    if(@available(macOS 13.0, *))
+    {
+        //grab
+        token = flow.sourceProcessAuditToken;
+    }
+
+    //none, or same as the app's?
+    // not delegated, so the socket is the app's own ...rules apply as normal
+    if( (nil == token) ||
+        (YES == [token isEqualToData:flow.sourceAppAuditToken]) )
+    {
+        //bail
+        return NO;
+    }
+
+    //delegate must be the system resolver
+    // note: its path is on the sealed system volume, so a path compare is sound
+    return [@"/usr/sbin/mDNSResponder" isEqualToString:getProcessPath(audit_token_to_pid(*(audit_token_t*)token.bytes))];
+}
+
+//was the flow created on behalf of its (now exited) app, by a (still running) delegate? ...if so, it's allowed
+// e.g. mDNSResponder resolving a name for an app: the flow is attributed to the app, but the socket is mDNSResponder's
+// ...and is shared by everybody resolving that name, so dropping it would break it for all of them (see #920)
+// note: 'sourceProcessAuditToken' (macOS 13+) is the process that created the socket; it only differs from the app's
+//       token for delegated flows, and only entitled system daemons can delegate, so there's nothing for an app to forge
+-(BOOL)isDelegated:(NEFilterFlow*)flow
+{
+    //delegate's token
+    NSData* token = nil;
+
+    //grab token
+    // macOS 13+ only
+    if(@available(macOS 13.0, *))
+    {
+        //grab
+        token = flow.sourceProcessAuditToken;
+    }
+
+    //none, or same as the app's?
+    // not a delegated flow
+    if( (nil == token) ||
+        (YES == [token isEqualToData:flow.sourceAppAuditToken]) )
+    {
+        //bail
+        return NO;
+    }
+
+    //delegate exited too?
+    // nothing (left) to protect
+    if(YES != isAlive(audit_token_to_pid(*(audit_token_t*)token.bytes)))
+    {
+        //bail
+        return NO;
+    }
+
+    //log msg
+    os_log(logHandle, "process %d has exited, but flow was created on its behalf by (still running) process %d, so allowing: %{public}@", audit_token_to_pid(*(audit_token_t*)flow.sourceAppAuditToken.bytes), audit_token_to_pid(*(audit_token_t*)token.bytes), ((NEFilterSocketFlow*)flow).remoteEndpoint);
+
+    return YES;
+}
+
+//loopback flow, from a process that has exited, that should be allowed?
+// yes if 'allow localhost' is set (and not in block mode)
+-(BOOL)isAllowedLocalhost:(NEFilterFlow*)flow
+{
+    return (YES == [preferences.preferences[PREF_ALLOW_LOCALHOST] boolValue]) &&
+           (YES != [preferences.preferences[PREF_BLOCK_MODE] boolValue]) &&
+           (YES == [self isLocalhostHostname:((NWHostEndpoint*)((NEFilterSocketFlow*)flow).remoteEndpoint).hostname]);
+}
+
+//flows from apps that use WebKit (Safari, any app w/ a WKWebView) are made by WebKit's (out-of-proc) networking helper
+// so if process is that (Apple) helper, return the app it's working for: the flow's effective process (see #970)
+// note: the effective pid isn't public (hence the KVC) ...and on any error, just stick w/ the helper
+-(Process*)webKitClient:(Process*)helper flow:(NEFilterFlow*)flow
+{
+    //client's pid, token, and process
+    pid_t pid = 0;
+    NSData* token = nil;
+    Process* client = nil;
+
+    //not WebKit's (Apple-signed) helper?
+    if( (Apple != [helper.csInfo[KEY_CS_SIGNER] intValue]) ||
+        (YES != [helper.csInfo[KEY_CS_ID] isEqualToString:@"com.apple.WebKit.Networking"]) )
+    {
+        return helper;
+    }
+
+    //flow's effective pid
+    if(YES == [flow respondsToSelector:NSSelectorFromString(@"epid")])
+    {
+        pid = [[flow valueForKey:@"epid"] intValue];
+    }
+
+    //create process obj for client
+    if( (pid > 0) && (pid != helper.pid) &&
+        (sizeof(audit_token_t) == (token = tokenForPid(pid)).length) )
+    {
+        client = [[Process alloc] init:(audit_token_t*)token.bytes];
+    }
+    if(nil == client) return helper;
+
+    //dbg msg
+    os_log_debug(logHandle, "process %d is WebKit's networking helper, so using its client: %d/%{public}@", helper.pid, client.pid, client.path);
+
+    return client;
 }
 
 //create process object
@@ -1269,7 +1543,11 @@ bail:
         //bail
         goto bail;
     }
-    
+
+    //WebKit's networking helper?
+    // it makes the connections for Safari, and any app w/ a web view, so (try) use that app instead (see #970)
+    process = [self webKitClient:process flow:flow];
+
     //sync to add to cache
     @synchronized(self.cache) {
         
@@ -1344,6 +1622,7 @@ bail:
 }
 
 //check if hostname is a valid localhost address
+// note: the unspecified addresses (0.0.0.0 / ::) are included, as the kernel treats them as 'this host'
 -(BOOL)isLocalhostHostname:(NSString*)hostname {
     
     struct sockaddr_in sa4 = {0};
@@ -1360,14 +1639,16 @@ bail:
         return YES;
     }
     
-    //check for valid IPv4 loopback range (127.0.0.0/8)
+    //check for valid IPv4 loopback range (127.0.0.0/8), or unspecified (0.0.0.0)
     if(inet_pton(AF_INET, hostname.UTF8String, &(sa4.sin_addr)) == 1) {
-        return IN_LOOPBACK(ntohl(sa4.sin_addr.s_addr));
+        return ( (IN_LOOPBACK(ntohl(sa4.sin_addr.s_addr))) ||
+                 (INADDR_ANY == ntohl(sa4.sin_addr.s_addr)) );
     }
     
-    //check for valid IPv6 loopback (::1)
+    //check for valid IPv6 loopback (::1), or unspecified (::)
     if(inet_pton(AF_INET6, [hostname UTF8String], &(sa6.sin6_addr)) == 1) {
-        return IN6_IS_ADDR_LOOPBACK(&sa6.sin6_addr);
+        return ( (IN6_IS_ADDR_LOOPBACK(&sa6.sin6_addr)) ||
+                 (IN6_IS_ADDR_UNSPECIFIED(&sa6.sin6_addr)) );
     }
     
     //not a valid localhost address

@@ -44,6 +44,25 @@ NSString* getAppVersion(void)
     return [[[NSBundle mainBundle] infoDictionary] objectForKey:@"CFBundleVersion"];
 }
 
+//get (versioned) mach service name of extension
+// from its Info.plist (own bundle, or the one bundled in the app), so app & extension can't drift
+NSString* getMachServiceName(void)
+{
+    //bundle
+    NSBundle* bundle = NSBundle.mainBundle;
+    
+    //app?
+    // use bundled extension
+    if(YES != [bundle.bundleIdentifier isEqualToString:EXT_BUNDLE_ID])
+    {
+        //load
+        bundle = [NSBundle bundleWithPath:[bundle.bundlePath stringByAppendingPathComponent:EXT_BUNDLE_PATH]];
+    }
+    
+    //read and return 'NEMachServiceName'
+    return bundle.infoDictionary[@"NetworkExtension"][@"NEMachServiceName"];
+}
+
 //give path to bundle
 // get full path to its binary
 NSString* getBundleExecutable(NSString* appPath)
@@ -283,6 +302,14 @@ NSString* getProcessName(pid_t pid, NSString* path)
         {
             //grab name from app's bundle
             processName = [appBundle infoDictionary][@"CFBundleName"];
+
+            //not a string?
+            // ignore, as it's from the item's (untrusted) Info.plist
+            if(YES != [processName isKindOfClass:[NSString class]])
+            {
+                //unset
+                processName = nil;
+            }
         }
     }
     
@@ -1299,7 +1326,12 @@ NSModalResponse showAlert(NSAlertStyle style, NSString* messageText, NSString* i
 
     //make first button, first responder
     alert.buttons[0].keyEquivalent = @"\r";
-    
+
+    //(liquid) glass
+    // note: layout first, so the alert's content view (& buttons) exist to be wrapped
+    [alert layout];
+    applyGlass(alert.window);
+
     //center
     [alert.window center];
     
@@ -1328,6 +1360,104 @@ NSModalResponse showAlert(NSAlertStyle style, NSString* messageText, NSString* i
     [((AppDelegate*)[[NSApplication sharedApplication] delegate]) setActivationPolicy];
     
     return response;
+}
+
+//give (push) buttons a glass (capsule) bezel
+// recurses into subviews; skips radio/checkbox/bevel/borderless buttons, which aren't 'rounded' push buttons
+static void applyGlassToButtons(NSView* view)
+{
+#if __MAC_OS_X_VERSION_MAX_ALLOWED >= 260000
+    if(@available(macOS 26.0, *))
+    {
+        for(NSView* subview in view.subviews)
+        {
+            //push button?
+            if( (YES == [subview isKindOfClass:NSButton.class]) &&
+                (YES == ((NSButton*)subview).bordered) &&
+                (NSBezelStyleRounded == ((NSButton*)subview).bezelStyle) )
+            {
+                ((NSButton*)subview).bezelStyle = NSBezelStyleGlass;
+                ((NSButton*)subview).borderShape = NSControlBorderShapeCapsule;
+            }
+
+            //recurse
+            applyGlassToButtons(subview);
+        }
+    }
+#endif
+
+    return;
+}
+
+//apply (liquid) glass to a window
+// wraps the window's content view in a glass effect view & gives its push buttons glass bezels
+// note: a titled window keeps its own (rounded) corners, so the glass gets no radius of its own
+//       a borderless window has none, so the glass provides them
+BOOL applyGlass(NSWindow* window)
+{
+    //flag
+    BOOL applied = NO;
+
+#if __MAC_OS_X_VERSION_MAX_ALLOWED >= 260000
+    if(@available(macOS 26.0, *))
+    {
+        //(original) content view
+        NSView* content = window.contentView;
+
+        //glass
+        NSGlassEffectView* glass = nil;
+
+        //sanity check
+        // no content view, or already glass'd?
+        if( (nil == content) ||
+            (YES == [content isKindOfClass:NSGlassEffectView.class]) )
+        {
+            //bail
+            goto bail;
+        }
+
+        //titled?
+        // extend content under the (now transparent) title bar
+        if(0 != (window.styleMask & NSWindowStyleMaskTitled))
+        {
+            window.styleMask |= NSWindowStyleMaskFullSizeContentView;
+            window.titlebarAppearsTransparent = YES;
+        }
+
+        //transparent window
+        // ...the glass provides the surface
+        window.opaque = NO;
+        window.backgroundColor = NSColor.clearColor;
+
+        //init glass
+        // and wrap the content view
+        content.autoresizingMask = NSViewWidthSizable | NSViewHeightSizable;
+        glass = [[NSGlassEffectView alloc] initWithFrame:content.frame];
+        glass.style = NSGlassEffectViewStyleRegular;
+
+        //borderless?
+        // no window corners, so glass has to provide them
+        if(0 == (window.styleMask & NSWindowStyleMaskTitled))
+        {
+            glass.cornerRadius = 16;
+        }
+
+        //swap in
+        window.contentView = glass;
+        glass.contentView = content;
+
+        //glass'ify push buttons
+        applyGlassToButtons(content);
+
+        //applied
+        applied = YES;
+    }
+
+bail:
+
+#endif
+
+    return applied;
 }
 
 //get audit token for pid
@@ -1615,11 +1745,22 @@ BOOL isSimulatorBinary(NSString* path)
     if(@available(macOS 13.0, *))
     {
         //parse each slice
-        // note: apple's API handles the (fat) parsing, mapping, & validation
+        // note: apple's API handles the (fat) parsing & mapping, but not validation of each slice (done below)
         macho_for_each_slice(path.fileSystemRepresentation, ^(const struct mach_header* slice, uint64_t sliceFileOffset, size_t size, bool* stop) {
 
             //load command
             const struct load_command* command = NULL;
+
+            //end of load commands
+            uintptr_t end = 0;
+
+            //too small for a header?
+            // note: the API doesn't validate the slice's header/load commands, so we have to (the binary is untrusted)
+            if(size < sizeof(struct mach_header_64))
+            {
+                //skip slice
+                return;
+            }
 
             //load commands start directly after the header
             // note: 64-bit only (32-bit can't run on macOS 10.15+ anyway)
@@ -1629,15 +1770,35 @@ BOOL isSimulatorBinary(NSString* path)
                 return;
             }
 
+            //load commands don't fit in slice?
+            if(slice->sizeofcmds > (size - sizeof(struct mach_header_64)))
+            {
+                //skip slice
+                return;
+            }
+
             //init
             command = (const struct load_command*)((uintptr_t)slice + sizeof(struct mach_header_64));
+
+            //init end
+            end = (uintptr_t)command + slice->sizeofcmds;
 
             //scan load commands for 'LC_BUILD_VERSION'
             for(uint32_t i = 0; i < slice->ncmds; i++)
             {
+                //malformed?
+                // command (header) has to fit, and its size has to be sane & fit too ...otherwise stop scanning slice
+                if( ((end - (uintptr_t)command) < sizeof(struct load_command)) ||
+                    (command->cmdsize < sizeof(struct load_command)) ||
+                    (command->cmdsize > (end - (uintptr_t)command)) )
+                {
+                    return;
+                }
+
                 //build version?
                 // check if built for a simulator platform
-                if(LC_BUILD_VERSION == command->cmd)
+                if( (LC_BUILD_VERSION == command->cmd) &&
+                    (command->cmdsize >= sizeof(struct build_version_command)) )
                 {
                     //platform
                     uint32_t platform = ((const struct build_version_command*)command)->platform;
@@ -1660,10 +1821,6 @@ BOOL isSimulatorBinary(NSString* path)
                         return;
                     }
                 }
-
-                //malformed?
-                // ...stop scanning slice
-                if(0 == command->cmdsize) return;
 
                 //next
                 command = (const struct load_command*)((uintptr_t)command + command->cmdsize);
