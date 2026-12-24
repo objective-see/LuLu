@@ -87,9 +87,9 @@ BOOL isDarkMode(void);
 // if so, return a default ('unknown') value
 NSString* valueForStringItem(NSString* item);
 
-//grab date added
-// extracted via 'kMDItemDateAdded'
-NSDate* dateAdded(NSString* file);
+//get date file was last changed
+// uses inode change time ('st_ctime'), which can't be set by the file's owner
+NSDate* dateChanged(NSString* file);
 
 //show an alert
 NSModalResponse showAlert(NSAlertStyle style, NSString* messageText, NSString* informativeText, NSArray* buttons);

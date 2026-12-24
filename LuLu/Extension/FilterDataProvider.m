@@ -946,7 +946,7 @@ bail:
         // so, like ignore ones from DMGs, external drives, etc.
         if(YES == isInternalProcess(process.path))
         {
-            //app date
+            //item date
             NSDate* date = nil;
             
             //dbg msg
@@ -964,8 +964,9 @@ bail:
                 
             });
             
-            //get item's date added
-            date = dateAdded(process.path);
+            //get date item was (last) changed
+            // if it's before LuLu's install date, item was already there
+            date = dateChanged(process.path);
             if( (nil != date) &&
                 (NSOrderedAscending == [date compare:installDate]) )
             {

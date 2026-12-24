@@ -1077,101 +1077,25 @@ bail:
     return wasToggled;
 }
 
-//grab date added
-// extracted via 'kMDItemDateAdded'
-// or if that's NULL, then 'kMDItemFSCreationDate'
-NSDate* dateAdded(NSString* file)
+//get date file was last changed
+// uses the inode change time ('st_ctime'), as it's set by the kernel, on creation, rename, write, etc.
+// unlike the creation/added dates, it can't be set to an arbitrary value by the file's owner
+// note: checks the file itself (not its app bundle), as a bundle's date says nothing about the file
+NSDate* dateChanged(NSString* file)
 {
-    //date added
-    NSDate* date = nil;
+    //file info
+    struct stat info = {0};
     
-    //item
-    MDItemRef item = NULL;
-    
-    //attribute names
-    CFArrayRef attributeNames = NULL;
-    
-    //attributes
-    CFDictionaryRef attributes = NULL;
-    
-    //app bundle
-    NSBundle* appBundle = nil;
-    
-    //dbg msg
-    os_log_debug(logHandle, "extracting 'kMDItemDateAdded' for %{public}@", file);
-    
-    //try find an app bundle
-    appBundle = findAppBundle(file);
-    if(nil != appBundle)
+    //get file info
+    if(0 != stat(file.fileSystemRepresentation, &info))
     {
-        //init item with app's path
-        item = MDItemCreateWithURL(NULL, (__bridge CFURLRef)appBundle.bundleURL);
-        if(NULL == item)
-        {
-            goto bail;
-        }
-    }
-    //no app bundle
-    // just use item/path as it
-    else
-    {
-        //init item with path
-        item = MDItemCreateWithURL(NULL, (__bridge CFURLRef)[NSURL fileURLWithPath:file]);
-        if(NULL == item)
-        {
-            goto bail;
-        }
-    }
-    
-    //get attribute names
-    attributeNames = MDItemCopyAttributeNames(item);
-    if(NULL == attributeNames)
-    {
-        goto bail;
-    }
-    
-    //get attributes
-    attributes = MDItemCopyAttributes(item, attributeNames);
-    if(NULL == attributes)
-    {
-        goto bail;
-    }
-    
-    //grab date added
-    date = CFBridgingRelease(MDItemCopyAttribute(item, kMDItemDateAdded));
-    if(nil == date)
-    {
-        //dbg msg
-        os_log_debug(logHandle, "'kMDItemDateAdded' is nil ...falling back to 'kMDItemFSCreationDate'");
+        //err msg
+        os_log_error(logHandle, "ERROR: 'stat' failed for %{public}@ (errno: %d)", file, errno);
         
-        //grab date via 'kMDItemFSCreationDate'
-        date = CFBridgingRelease(MDItemCopyAttribute(item, kMDItemFSCreationDate));
+        return nil;
     }
     
-    //dbg msg
-    os_log_debug(logHandle, "extacted date, %{public}@, for %{public}@", date, file);
-
-bail:
-    
-    //free attributes
-    if(NULL != attributes)
-    {
-        CFRelease(attributes);
-    }
-    
-    //free attribute names
-    if(NULL != attributeNames)
-    {
-        CFRelease(attributeNames);
-    }
-    
-    //free item
-    if(NULL != item)
-    {
-        CFRelease(item);
-    }
-    
-    return date;
+    return [NSDate dateWithTimeIntervalSince1970:info.st_ctimespec.tv_sec + (info.st_ctimespec.tv_nsec / (double)NSEC_PER_SEC)];
 }
 
 
