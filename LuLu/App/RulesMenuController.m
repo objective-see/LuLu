@@ -225,8 +225,15 @@ extern XPCDaemonClient* xpcDaemonClient;
     //error
     NSError* error = nil;
     
+    //error details
+    // shown in alert
+    NSString* errorDetails = NSLocalizedString(@"See log for (more) details", @"See log for (more) details");
+    
     //count
     NSUInteger count = 0;
+    
+    //count of invalid rules
+    NSUInteger invalidCount = 0;
     
     //rules data
     NSData* data = nil;
@@ -324,13 +331,23 @@ extern XPCDaemonClient* xpcDaemonClient;
         for(NSDictionary* importedRule in importedRules[key])
         {
             //rule obj
-            Rule* rule = [[Rule alloc] initFromJSON:importedRule];
+            Rule* rule = nil;
+            
+            //only init from a dictionary
+            if(YES == [importedRule isKindOfClass:[NSDictionary class]])
+            {
+                //init
+                rule = [[Rule alloc] initFromJSON:importedRule];
+            }
            
             //skip if invalid
             if(nil == rule)
             {
                 //err msg
                 os_log_error(logHandle, "ERROR: invalid format for imported rule: %{public}@", importedRule);
+                
+                //inc
+                invalidCount++;
                 
                 //skip
                 continue;
@@ -364,6 +381,30 @@ extern XPCDaemonClient* xpcDaemonClient;
             //add rule obj
             [newRules[key][KEY_RULES] addObject:rule];
         }
+    }
+    
+    //any invalid rules?
+    // import *replaces* existing rules, so don't import a subset, as the rest would be (silently) lost
+    if(0 != invalidCount)
+    {
+        //err msg
+        os_log_error(logHandle, "ERROR: %ld of %ld imported rules are invalid, will not import", (long)invalidCount, (long)(count + invalidCount));
+        
+        //set details
+        errorDetails = [NSString stringWithFormat:NSLocalizedString(@"Invalid rules in file: %ld (of %ld).\nYour existing rules were not changed.", @"Invalid rules in file: %ld (of %ld).\nYour existing rules were not changed."), (long)invalidCount, (long)(count + invalidCount)];
+        goto bail;
+    }
+    
+    //no rules?
+    // import *replaces* existing rules, so this would just delete them
+    if(0 == count)
+    {
+        //err msg
+        os_log_error(logHandle, "ERROR: no rules found in %{public}@, will not import", panel.URL.path);
+        
+        //set details
+        errorDetails = NSLocalizedString(@"No rules found in file.\nYour existing rules were not changed.", @"No rules found in file.\nYour existing rules were not changed.");
+        goto bail;
     }
     
     //archive rules
@@ -401,7 +442,7 @@ bail:
         (YES != cancelled) )
     {
         //show error
-        showAlert(NSAlertStyleWarning, NSLocalizedString(@"ERROR: Failed to import rules", @"ERROR: Failed to import rules"), NSLocalizedString(@"See log for (more) details", @"See log for (more) details"), @[NSLocalizedString(@"OK", @"OK")]);
+        showAlert(NSAlertStyleWarning, NSLocalizedString(@"ERROR: Failed to import rules", @"ERROR: Failed to import rules"), errorDetails, @[NSLocalizedString(@"OK", @"OK")]);
     }
 
     return imported;
