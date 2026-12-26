@@ -102,6 +102,12 @@
             "value" : "연결:"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verbinding:"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -190,6 +196,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "규칙 지속 시간:"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Regelduur:"
           }
         },
         "pl" : {
@@ -282,6 +294,12 @@
             "value" : "포트/프로토콜:"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "poort/protocol:"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -370,6 +388,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "프로세스 수명 동안"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Levensduur proces"
           }
         },
         "pl" : {
@@ -554,6 +578,12 @@
             "value" : "세부 사항:"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Details:"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -657,6 +687,12 @@
             "value" : "인증 기관:"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ondertekenaars:"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -745,6 +781,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "LuLu 경고"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LuLu-melding"
           }
         },
         "pl" : {
@@ -892,6 +934,12 @@
             "value" : "(역방향) DNS:"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "(omgekeerde) dns:"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -980,6 +1028,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "세부 사항 & 옵션"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Details & Opties"
           }
         },
         "pl" : {
@@ -1072,6 +1126,12 @@
             "value" : "규칙 적용 범위:"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Regelbereik:"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1162,6 +1222,12 @@
             "value" : "경로:"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "pad:"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1250,6 +1316,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "한 번"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eenmalig"
           }
         },
         "pl" : {
@@ -1421,6 +1493,12 @@
             "value" : "프로세스"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proces"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1511,6 +1589,12 @@
             "value" : "프로세스 이름"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Procesnaam"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1599,6 +1683,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "이름"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Naam"
           }
         },
         "pl" : {
@@ -1746,6 +1836,12 @@
             "value" : "프로세스 + 자식"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proces + Subprocessen"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1834,6 +1930,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "프로세스:"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proces:"
           }
         },
         "pl" : {
@@ -1926,6 +2028,12 @@
             "value" : "원격 엔드포인트"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Extern Eindpunt"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2014,6 +2122,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "메시지"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "bericht"
           }
         },
         "pl" : {
@@ -2106,6 +2220,12 @@
             "value" : "인수:"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "args:"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2194,6 +2314,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "항상"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Altijd"
           }
         },
         "pl" : {
@@ -2286,6 +2412,12 @@
             "value" : "IP 주소:"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ip-adres:"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2374,6 +2506,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "차단"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blokkeren"
           }
         },
         "pl" : {
@@ -2466,6 +2604,12 @@
             "value" : "만료까지:"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verloopt over:"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2556,6 +2700,12 @@
             "value" : "타임 스탬프:"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tijdstempel: "
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2644,6 +2794,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "허용"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toestaan"
           }
         },
         "pl" : {
