@@ -47,6 +47,12 @@
             "value" : "지금 확인"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nu Controleren"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -135,6 +141,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "차단 모드"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blokkeermodus"
           }
         },
         "pl" : {
@@ -227,6 +239,12 @@
             "value" : "취소"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Annuleren"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -315,6 +333,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "프로필"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profielen"
           }
         },
         "pl" : {
@@ -407,6 +431,12 @@
             "value" : "프로필"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profielen"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -495,6 +525,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "새로운 연결에 관한 규칙을 생성할까요?"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Regels aanmaken voor nieuwe verbindingen?"
           }
         },
         "pl" : {
@@ -587,6 +623,12 @@
             "value" : "현재 설치된 타사 프로그램의 나가는 연결이 허용됩니다."
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uitgaande verbindingen van momenteel geïnstalleerde programma's van derden worden toegestaan."
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -675,6 +717,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "참고: 새로운 연결이 만들어질 때, 때때로 IP 주소만 이용 가능할 수 있습니다. 이러한 경우, 허용 리스트 또는 차단 리스트의 도메인과 일치시킬 수 없으며, 이로 인해 요청이 차단되거나 허용될지에 영향이 있을 수 있습니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opmerking: bij een nieuwe verbinding is soms alleen het IP-adres beschikbaar. In dat geval kunnen domeinen op de toestaan- of blokkeerlijst niet worden vergeleken, wat invloed kan hebben op of een verzoek wordt geblokkeerd of toegestaan."
           }
         },
         "pl" : {
@@ -767,6 +815,12 @@
             "value" : "항상 허용할 엔드포인트를 포함한 로컬 또는 원격 파일"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lokaal of extern bestand met eindpunten die altijd worden toegestaan."
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -855,6 +909,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "참고: 프로필은 일련의 규칙과 설정을 정의합니다. 활성화되면 해당 설정이 LuLu 전체에 적용되며 (LuLu의 설정 창에서 수정할 수 있습니다). 새 규칙은 해당 프로필의 규칙 집합에만 추가됩니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opmerking: een profiel bevat een set regels en instellingen. Zodra het actief is, gelden de instellingen voor heel LuLu (en kunnen ze via de instellingen van LuLu worden aangepast). Nieuwe regels worden alleen aan de regels van dat profiel toegevoegd."
           }
         },
         "pl" : {
@@ -947,6 +1007,12 @@
             "value" : "선택된 프로필"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geselecteerd Profiel"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1035,6 +1101,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "항상 차단할 엔드포인트를 포함한 로컬 또는 원격 파일"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lokaal of extern bestand met eindpunten die altijd worden geblokkeerd."
           }
         },
         "pl" : {
@@ -1127,6 +1199,12 @@
             "value" : "상태 메뉴 막대에 아이콘을 표시하지 않습니다."
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uitvoeren zonder symbool in de menubalk."
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1215,6 +1293,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "localhost(0.0.0.0 및 :: 포함)로 나가는 연결이 허용됩니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uitgaande verbindingen naar localhost (incl. 0.0.0.0 en ::) worden toegestaan."
           }
         },
         "pl" : {
@@ -1307,6 +1391,12 @@
             "value" : "규칙 보기"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Regels Bekijken"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1395,6 +1485,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "허용"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toegestaan"
           }
         },
         "pl" : {
@@ -1487,6 +1583,12 @@
             "value" : "먼저 프로필 이름을 만드세요.\n\n그런 다음 \"다음\"을 클릭하여 새 프로필의 설정을 구성하세요."
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geef je profiel eerst een naam. \n\nKlik daarna op \"Volgende\" om de instellingen van je nieuwe profiel te configureren."
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1575,6 +1677,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "기존 규칙을 적용하고, 경고 없이 조용히 실행합니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stil uitvoeren zonder meldingen, met toepassing van bestaande regels."
           }
         },
         "pl" : {
@@ -1667,6 +1775,12 @@
             "value" : "예"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ja"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1755,6 +1869,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "(iOS) 시뮬레이터에서 실행 중인 프로그램의 나가는 연결이 허용됩니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uitgaande verbindingen van programma's in de (iOS-)simulator worden toegestaan."
           }
         },
         "pl" : {
@@ -1847,6 +1967,12 @@
             "value" : "차단 리스트:"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blokkeerlijst:"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1935,6 +2061,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "설정"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Instellingen"
           }
         },
         "pl" : {
@@ -2027,6 +2159,12 @@
             "value" : "Localhost 트래픽 허용"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Localhost-verkeer Toestaan"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2115,6 +2253,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "허용 리스트:"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toestaanlijst:"
           }
         },
         "pl" : {
@@ -2207,6 +2351,12 @@
             "value" : "찾아보기"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bladeren"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2295,6 +2445,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "프로필 이름"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profielnaam"
           }
         },
         "pl" : {
@@ -2387,6 +2543,12 @@
             "value" : "새로운 연결을 항상:"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nieuwe verbindingen worden:"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2475,6 +2637,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "프로필 이름"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profielnaam"
           }
         },
         "pl" : {
@@ -2567,6 +2735,12 @@
             "value" : "프로필 추가"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profiel Toevoegen"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2655,6 +2829,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "아이콘 비활성화 모드"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modus Zonder Symbool"
           }
         },
         "pl" : {
@@ -2747,6 +2927,12 @@
             "value" : "포트 53의 모든 나가는 UDP 트래픽이 허용됩니다."
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Al het uitgaande UDP-verkeer op poort 53 wordt toegestaan."
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2835,6 +3021,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "자동으로 새로운 버전을 확인하지 않습니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Niet automatisch op nieuwe versies controleren."
           }
         },
         "pl" : {
@@ -2927,6 +3119,12 @@
             "value" : "패시브 모드"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passieve Modus"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3015,6 +3213,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "이미 설치된 프로그램 허용"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reeds Geïnstalleerde Programma's Toestaan"
           }
         },
         "pl" : {
@@ -3107,6 +3311,12 @@
             "value" : "아니요"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nee"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3195,6 +3405,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "모드"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modus"
           }
         },
         "pl" : {
@@ -3287,6 +3503,12 @@
             "value" : "모드"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modus"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3375,6 +3597,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "프로필 이름:"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profielnaam:"
           }
         },
         "pl" : {
@@ -3467,6 +3695,12 @@
             "value" : "Apple이 서명한 프로그램의 나가는 연결이 허용됩니다."
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uitgaande verbindingen van door Apple ondertekende programma's worden toegestaan."
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3555,6 +3789,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "차단"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geblokkeerd"
           }
         },
         "pl" : {
@@ -3647,6 +3887,12 @@
             "value" : "업데이트"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Update"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3735,6 +3981,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "업데이트"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Update"
           }
         },
         "pl" : {
@@ -3827,6 +4079,12 @@
             "value" : "리스트"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lijsten"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3915,6 +4173,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "리스트"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lijsten"
           }
         },
         "pl" : {
@@ -4007,6 +4271,12 @@
             "value" : "LuLu를 통하는 모든 트래픽을 차단합니다. (엔드포인트가 '허용' 리스트에 명시적으로 있지 않은 경우)"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Al het verkeer dat via LuLu loopt wordt geblokkeerd (tenzij het eindpunt expliciet op de toestaanlijst staat)."
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4095,6 +4365,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Apple 프로그램 허용"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple-programma's Toestaan"
           }
         },
         "pl" : {
@@ -4187,6 +4463,12 @@
             "value" : "규칙"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Regels"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4275,6 +4557,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "규칙"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Regels"
           }
         },
         "pl" : {
@@ -4367,6 +4655,12 @@
             "value" : "시뮬레이터 프로그램 허용"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Simulatorprogramma's Toestaan"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4455,6 +4749,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "찾아보기"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bladeren"
           }
         },
         "pl" : {
@@ -4547,6 +4847,12 @@
             "value" : "DNS 트래픽 허용"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DNS-verkeer Toestaan"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4635,6 +4941,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "VirusTotal 비활성화 모드"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modus Zonder VirusTotal"
           }
         },
         "pl" : {
@@ -4727,6 +5039,12 @@
             "value" : "다음"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Volgende"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4815,6 +5133,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "내장된 VirusTotal 연동 기능을 비활성화합니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Integratie met VirusTotal uitschakelen."
           }
         },
         "pl" : {
@@ -4907,6 +5231,12 @@
             "value" : "업데이트 확인 비활성화"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Updatecontroles Uitschakelen"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4995,6 +5325,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "프로필 추가"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profiel Toevoegen"
           }
         },
         "pl" : {

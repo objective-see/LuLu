@@ -47,6 +47,12 @@
             "value" : "원격 포트"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Externe poort"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -137,6 +143,12 @@
             "value" : "원격 주소/도메인"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Extern adres/domein"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -225,6 +237,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "규칙 추가 (나가는 연결)"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Regel toevoegen (voor uitgaande verbindingen)"
           }
         },
         "pl" : {
@@ -396,6 +414,12 @@
             "value" : "취소"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Annuleren"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -484,6 +508,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : " 차단"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " Blokkeren"
           }
         },
         "pl" : {
@@ -655,6 +685,12 @@
             "value" : " 허용"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " Toestaan"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -743,6 +779,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "찾아보기"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bladeren"
           }
         },
         "pl" : {
@@ -914,6 +956,12 @@
             "value" : "프로그램 경로"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Programmapad"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1002,6 +1050,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "추가"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toevoegen"
           }
         },
         "pl" : {

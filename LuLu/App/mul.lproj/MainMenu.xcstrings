@@ -47,6 +47,12 @@
             "value" : "보이기..."
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tonen..."
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -135,6 +141,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "전환"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wisselen"
           }
         },
         "pl" : {
@@ -227,6 +239,12 @@
             "value" : "설정..."
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Instellingen..."
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -315,6 +333,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "프로필"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profielen"
           }
         },
         "pl" : {
@@ -407,6 +431,12 @@
             "value" : "가져오기..."
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importeren..."
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -495,6 +525,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "전환"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wisselen"
           }
         },
         "pl" : {
@@ -666,6 +702,12 @@
             "value" : "내보내기..."
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exporteren..."
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -754,6 +796,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "프로필"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profielen"
           }
         },
         "pl" : {
@@ -846,6 +894,12 @@
             "value" : "LuLu 종료"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stop LuLu"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -934,6 +988,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "추가..."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toevoegen..."
           }
         },
         "pl" : {
@@ -1105,6 +1165,12 @@
             "value" : "LuLu 지원하기 💕"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ondersteun LuLu 💕"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1193,6 +1259,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "비활성화"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uitschakelen"
           }
         },
         "pl" : {
@@ -1285,6 +1357,12 @@
             "value" : "LuLu 삭제"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LuLu Verwijderen"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1373,6 +1451,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "정리"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opschonen"
           }
         },
         "pl" : {
@@ -1465,6 +1549,12 @@
             "value" : "프로필: 기본값"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profiel: Standaard"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1553,6 +1643,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "관리..."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beheren..."
           }
         },
         "pl" : {
@@ -1645,6 +1741,12 @@
             "value" : "LuLu에 관하여"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Over LuLu"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1733,6 +1835,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "LuLu 종료"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stop LuLu"
           }
         },
         "pl" : {
@@ -1825,6 +1933,12 @@
             "value" : "메인 매뉴"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hoofdmenu"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1913,6 +2027,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "규칙"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Regels"
           }
         },
         "pl" : {
@@ -2005,6 +2125,12 @@
             "value" : "규칙"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Regels"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2095,6 +2221,12 @@
             "value" : "네트워크 모니터..."
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Netwerkmonitor..."
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2183,6 +2315,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "LULU: 활성화됨"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LULU: ingeschakeld"
           }
         },
         "pl" : {

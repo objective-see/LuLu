@@ -120,6 +120,12 @@
             "value" : "LuLu 정상 작동 중!"
           }
         },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LuLu is opgestart & actief!"
+          }
+        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -208,6 +214,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "언제든 여기서 이용할 수 있습니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je kunt het hier altijd openen."
           }
         },
         "pl" : {
