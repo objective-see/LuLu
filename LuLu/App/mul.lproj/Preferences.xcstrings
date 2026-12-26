@@ -2342,7 +2342,7 @@
       }
     },
     "GsR-9d-5N8.title" : {
-      "comment" : "Class = \"NSTextFieldCell\"; title = \"New connections should be be:\"; ObjectID = \"GsR-9d-5N8\";",
+      "comment" : "Class = \"NSTextFieldCell\"; title = \"New connections should be:\"; ObjectID = \"GsR-9d-5N8\";",
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "de" : {
@@ -2360,7 +2360,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "New connections should be be:"
+            "value" : "New connections should be:"
           }
         },
         "es" : {
